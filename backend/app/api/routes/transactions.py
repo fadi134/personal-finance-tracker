@@ -1,5 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from app.dependencies.auth import get_current_user
+from app.models.user import User
 
 from app.database.connection import get_db
 from app.schemas.transaction import (
@@ -25,8 +27,9 @@ router = APIRouter(
 def create_transaction(
     transaction: TransactionCreate,
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
-    return transaction_service.create_transaction(db, transaction)
+    return transaction_service.create_transaction(db, transaction, current_user.id)
 
 @router.get(
     "/",
@@ -36,8 +39,9 @@ def create_transaction(
 )
 def get_transactions(
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
-    return transaction_service.get_transactions(db)
+    return transaction_service.get_transactions(db, current_user.id )
 
 
 @router.get(
@@ -49,8 +53,10 @@ def get_transactions(
 def get_transaction(
     transaction_id: int,
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+
 ):
-    transaction = transaction_service.get_transaction(db, transaction_id)
+    transaction = transaction_service.get_transaction(db, transaction_id, current_user.id)
 
     if not transaction:
         raise HTTPException(status_code=404, detail="Transaction not found")
@@ -68,11 +74,13 @@ def update_transaction(
     transaction_id: int,
     transaction: TransactionUpdate,
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     updated_transaction = transaction_service.update_transaction(
         db,
         transaction_id,
         transaction,
+        current_user.id,
     )
 
     if not updated_transaction:
@@ -89,10 +97,12 @@ def update_transaction(
 def delete_transaction(
     transaction_id: int,
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     deleted_transaction = transaction_service.delete_transaction(
         db,
         transaction_id,
+        current_user.id,
     )
 
     if not deleted_transaction:

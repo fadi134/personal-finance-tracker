@@ -8,8 +8,30 @@ from app.schemas.transaction import (
 )
 
 
-def create_transaction(db: Session, transaction: TransactionCreate):
+def transaction_exists(
+    db,
+    transaction,
+    user_id: int
+):
+
+    return (
+        db.query(Transaction)
+        .filter(
+            Transaction.user_id == user_id,
+            Transaction.date == transaction.date,
+            Transaction.description == transaction.description,
+            Transaction.amount == transaction.amount,
+        )
+    .first()
+)
+
+def create_transaction(
+    db: Session,
+    transaction: TransactionCreate,
+    user_id: int
+):
     db_transaction = Transaction(
+        user_id=user_id,
         date=transaction.date,
         description=transaction.description,
         amount=transaction.amount,
@@ -25,26 +47,44 @@ def create_transaction(db: Session, transaction: TransactionCreate):
 
     return db_transaction
 
-def get_transactions(db: Session):
-    return db.query(Transaction).all()
-
-
-def get_transaction(db: Session, transaction_id: int):
+def get_transactions(
+    db: Session,
+    user_id: int
+):
     return (
         db.query(Transaction)
-        .filter(Transaction.id == transaction_id)
-        .first()
+        .filter(Transaction.user_id == user_id)
+        .all()
     )
+
+
+def get_transaction(
+    db: Session,
+    transaction_id: int,
+    user_id: int
+):
+    return (
+    db.query(Transaction)
+    .filter(
+        Transaction.id == transaction_id,
+        Transaction.user_id == user_id
+    )
+    .first()
+)
 
 
 def update_transaction(
     db: Session,
     transaction_id: int,
     transaction: TransactionUpdate,
+    user_id: int,
 ):
     db_transaction = (
         db.query(Transaction)
-        .filter(Transaction.id == transaction_id)
+        .filter(
+            Transaction.id == transaction_id,
+            Transaction.user_id == user_id
+        )
         .first()
     )
 
@@ -65,10 +105,17 @@ def update_transaction(
     return db_transaction
 
 
-def delete_transaction(db: Session, transaction_id: int):
+def delete_transaction(
+    db: Session,
+    transaction_id: int,
+    user_id: int,
+):
     db_transaction = (
         db.query(Transaction)
-        .filter(Transaction.id == transaction_id)
+        .filter(
+            Transaction.id == transaction_id,
+            Transaction.user_id == user_id
+        )
         .first()
     )
 

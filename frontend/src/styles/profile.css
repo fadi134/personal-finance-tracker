@@ -1,0 +1,22 @@
+.card{
+    border-radius:20px;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.form-control{
+    height:48px;
+    border-radius:12px;
+}
+
+.btn{
+    border-radius:12px;
+    font-weight:600;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}

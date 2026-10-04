@@ -1,6 +1,6 @@
 import csv
 from sqlalchemy import and_
-
+from app.services.merchant_service import lookup_merchant
 
 def read_csv(file):
 
@@ -62,7 +62,12 @@ def validate_csv(data):
 from app.models.transaction import Transaction
 
 
-def import_transactions(db, data):
+
+def import_transactions(
+    db,
+    data,
+    user_id: int
+):
 
     imported = 0
     duplicates = 0
@@ -80,25 +85,49 @@ def import_transactions(db, data):
             db.query(Transaction)
             .filter(
                 and_(
+                    Transaction.user_id == user_id,
                     Transaction.date == transaction_date,
                     Transaction.description == row["description"],
                     Transaction.amount == amount,
                     Transaction.transaction_type == row["transaction_type"],
                 )
             )
-            .first()
-        )
+        .first()
+    )
 
         if existing_transaction:
             duplicates += 1
             continue
 
+        # -------------------------
+        # Category Detection
+        # -------------------------
+
+        category = row.get("category", "").strip()
+
+        if not category:
+
+            merchant = lookup_merchant(
+                row["description"],
+                db
+            )
+
+            if merchant:
+                category = merchant.category
+            else:
+                category = "Others"
+
+        # -------------------------
+        # Save Transaction
+        # -------------------------
+
         transaction = Transaction(
+            user_id=user_id,
             date=transaction_date,
             description=row["description"],
             amount=amount,
             transaction_type=row["transaction_type"],
-            category=row["category"],
+            category=category,
             source="CSV",
         )
 
@@ -108,9 +137,11 @@ def import_transactions(db, data):
 
     db.commit()
 
+    db.commit()
+
     return {
-    "total_rows": len(data),
-    "imported": imported,
-    "duplicates": duplicates,
-    "failed": len(data) - imported - duplicates,
+        "total_rows": len(data),
+        "imported": imported,
+        "duplicates": duplicates,
+        "failed": len(data) - imported - duplicates,
     }

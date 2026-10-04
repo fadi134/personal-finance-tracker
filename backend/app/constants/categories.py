@@ -1,0 +1,16 @@
+CATEGORIES = [
+    "Food & Dining",
+    "Transport",
+    "Shopping",
+    "Bills & Utilities",
+    "Healthcare",
+    "Entertainment",
+    "Education",
+    "Salary",
+    "Investment",
+    "Transfer",
+    "Travel",
+    "Insurance",
+    "Taxes",
+    "Others",
+]

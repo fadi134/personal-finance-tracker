@@ -1,0 +1,33 @@
+.table thead th{
+    background:#F8FAFC;
+    color:#475569;
+    font-weight:600;
+    border-bottom:none;
+    padding:18px;
+}
+
+.table td{
+    padding:18px;
+    vertical-align:middle;
+    border-color:#EEF2F7;
+}
+
+.table tbody tr{
+    transition:all .25s ease;
+}
+
+.table tbody tr:hover{
+    background:#F8FAFC;
+}
+
+.table .btn{
+    width:36px;
+    height:36px;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    border-radius:18px !important;
+}

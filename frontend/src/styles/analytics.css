@@ -1,0 +1,16 @@
+.card{
+    transition:0.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.table td,
+.table th{
+    padding:16px;
+}
+
+.recharts-wrapper{
+    margin:auto;
+}

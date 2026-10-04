@@ -1,100 +1,229 @@
 import { useEffect, useState } from "react";
 import MainLayout from "../layouts/MainLayout";
-import api from "../services/api";
+import TransactionTable from "../components/TransactionTable";
+import TransactionForm from "../components/TransactionForm";
+
+import {
+    getTransactions,
+    addTransaction,
+    updateTransaction,
+    deleteTransaction,
+} from "../services/transactionService";
 
 function Transactions() {
+    const [transactions, setTransactions] = useState([]);
+    const [showForm, setShowForm] = useState(false);
+    const [selectedTransaction, setSelectedTransaction] = useState(null);
+    const [search, setSearch] = useState("");
+    const [categoryFilter, setCategoryFilter] = useState("");
+    const [typeFilter, setTypeFilter] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+    const rowsPerPage = 10;
 
-  const [transactions, setTransactions] = useState([]);
+    useEffect(() => {
+        loadTransactions();
+    }, []);
 
-  useEffect(() => {
+    const loadTransactions = async () => {
+        const data = await getTransactions();
+        setTransactions(data);
+    };
 
-    loadTransactions();
+    const handleSave = async (transaction) => {
+        try {
+            if (selectedTransaction) {
+                await updateTransaction(selectedTransaction.id, transaction);
+            } else {
+                await addTransaction(transaction);
+            }
 
-  }, []);
+            setShowForm(false);
+            setSelectedTransaction(null);
+            loadTransactions();
+        } catch (err) {
+            console.error(err);
+        }
+    };
 
-  async function loadTransactions() {
+    const handleEdit = (transaction) => {
+        setSelectedTransaction(transaction);
+        setShowForm(true);
+    };
 
-    try {
+    const handleDelete = async (id) => {
+        if (!window.confirm("Delete this transaction?")) return;
 
-      const response = await api.get("/transactions");
+        await deleteTransaction(id);
 
-      setTransactions(response.data);
+        loadTransactions();
+    };
+    const filteredTransactions = transactions.filter((t) => {
 
-    } catch (error) {
+    const matchesSearch =
+        t.description.toLowerCase().includes(search.toLowerCase());
 
-      console.log(error);
+    const matchesCategory =
+        categoryFilter === "" ||
+        t.category.toLowerCase().includes(categoryFilter.toLowerCase());
 
-    }
+    const matchesType =
+        typeFilter === "" ||
+        t.transaction_type === typeFilter;
 
-  }
+    return matchesSearch && matchesCategory && matchesType;
 
-  return (
+});
 
-    <MainLayout>
+const indexOfLast = currentPage * rowsPerPage;
+const indexOfFirst = indexOfLast - rowsPerPage;
 
-      <div className="d-flex justify-content-between mb-4">
+const currentTransactions =
+    filteredTransactions.slice(indexOfFirst, indexOfLast);
 
-        <h2>Transactions</h2>
+const totalPages = Math.ceil(
+    filteredTransactions.length / rowsPerPage
+);
+    return (
+        <MainLayout>
 
-        <button className="btn btn-primary">
+            <div className="d-flex justify-content-between align-items-center mb-4">
 
-          Add Transaction
+              <h2>Transactions</h2>
 
+              <button
+                className="btn btn-primary"
+                onClick={() => {
+                  setSelectedTransaction(null);
+                  setShowForm(true);
+                }}
+              >
+                + Add Transaction
+              </button>
+
+            </div>
+
+            <div className="row mb-4">
+
+    {/* Search */}
+
+    <div className="col-md-3">
+
+        <input
+            className="form-control"
+            placeholder="🔍 Search Description..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+        />
+
+    </div>
+
+    {/* Category */}
+
+    <div className="col-md-3">
+
+        <select
+            className="form-select"
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+        >
+            <option value="">All Categories</option>
+
+            <option value="Food">Food</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Education">Education</option>
+            <option value="Salary">Salary</option>
+            <option value="Investment">Investment</option>
+            <option value="Bills">Bills</option>
+            <option value="Travel">Travel</option>
+            <option value="Personal & Gifts">Personal & Gifts</option>
+            <option value="Cash Withdrawal">Cash Withdrawal</option>
+            <option value="Others">Others</option>
+
+        </select>
+
+    </div>
+
+    {/* Transaction Type */}
+
+    <div className="col-md-3">
+
+        <select
+            className="form-select"
+            value={typeFilter}
+            onChange={(e) => setTypeFilter(e.target.value)}
+        >
+            <option value="">All Types</option>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+        </select>
+
+    </div>
+
+    {/* Clear Filters */}
+
+    <div className="col-md-3">
+
+        <button
+            className="btn btn-outline-secondary w-100"
+            onClick={() => {
+                setSearch("");
+                setCategoryFilter("");
+                setTypeFilter("");
+                setCurrentPage(1);
+            }}
+        >
+            Clear Filters
         </button>
 
-      </div>
+    </div>
 
-      <table className="table table-bordered table-hover">
+</div>
 
-        <thead className="table-dark">
+            <TransactionTable
+                transactions={currentTransactions}
+                onEdit={handleEdit}
+                onDelete={handleDelete}
+            />
 
-          <tr>
+            <div className="d-flex justify-content-center mt-3">
 
-            <th>Date</th>
+              <button
+                className="btn btn-outline-primary me-2"
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(currentPage - 1)}
+              >
+                Previous
+              </button>
 
-            <th>Description</th>
+              <span className="align-self-center">
 
-            <th>Amount</th>
+                Page {currentPage} of {totalPages || 1}
 
-            <th>Type</th>
+              </span>
 
-            <th>Category</th>
+              <button
+                className="btn btn-outline-primary ms-2"
+                disabled={currentPage === totalPages || totalPages === 0}
+                onClick={() => setCurrentPage(currentPage + 1)}
+              >
+                Next
+              </button>
 
-            <th>Source</th>
+            </div>
 
-          </tr>
+            <TransactionForm
+                show={showForm}
+                onClose={() => setShowForm(false)}
+                onSave={handleSave}
+                transaction={selectedTransaction}
+            />
 
-        </thead>
-
-        <tbody>
-
-          {transactions.map((t) => (
-
-            <tr key={t.id}>
-
-              <td>{t.date}</td>
-
-              <td>{t.description}</td>
-
-              <td>₹ {t.amount}</td>
-
-              <td>{t.transaction_type}</td>
-
-              <td>{t.category}</td>
-
-              <td>{t.source}</td>
-
-            </tr>
-
-          ))}
-
-        </tbody>
-
-      </table>
-
-    </MainLayout>
-
-  );
+        </MainLayout>
+    );
 }
 
 export default Transactions;

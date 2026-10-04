@@ -1,26 +1,23 @@
 import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
 
-function MainLayout({ children }) {
-  return (
-    <div className="d-flex">
+function MainLayout({children}){
 
-      <Sidebar />
+    return(
 
-      <div className="flex-grow-1">
+<>
 
-        <Navbar />
+<Sidebar/>
 
-        <div className="p-4">
+<div className="main-content">
 
-          {children}
+    {children}
 
-        </div>
+</div>
 
-      </div>
+</>
 
-    </div>
-  );
+    );
+
 }
 
 export default MainLayout;

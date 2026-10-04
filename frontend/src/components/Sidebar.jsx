@@ -1,54 +1,105 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+
 import {
-  FaHome,
-  FaWallet,
-  FaFileUpload,
-  FaRobot,
-  FaChartPie,
-  FaCog,
+    FaChartPie,
+    FaExchangeAlt,
+    FaFileImport,
+    FaChartLine,
+    FaUserCircle,
+    FaSignOutAlt,
+    FaWallet
 } from "react-icons/fa";
 
-function Sidebar() {
-  return (
-    <div
-      className="bg-dark text-white p-3"
-      style={{ width: "240px", minHeight: "100vh" }}
-    >
-      <h3 className="text-center mb-4">
-        💰 Finance
-      </h3>
+function Sidebar(){
 
-      <Link className="nav-link text-white mb-3" to="/dashboard">
-        <FaHome className="me-2" />
-        Dashboard
-      </Link>
+    return(
 
-      <Link className="nav-link text-white mb-3" to="/transactions">
-        <FaWallet className="me-2" />
-        Transactions
-      </Link>
+<div className="sidebar">
 
-      <Link className="nav-link text-white mb-3" to="#">
-        <FaFileUpload className="me-2" />
-        Import Statement
-      </Link>
+    <div className="logo">
 
-      <Link className="nav-link text-white mb-3" to="#">
-        <FaRobot className="me-2" />
-        Smart Categorization
-      </Link>
+        <FaWallet/>
 
-      <Link className="nav-link text-white mb-3" to="#">
-        <FaChartPie className="me-2" />
-        Analytics
-      </Link>
+        <span style={{marginLeft:"10px"}}>
 
-      <Link className="nav-link text-white" to="#">
-        <FaCog className="me-2" />
-        Settings
-      </Link>
+            MoneyMate
+
+        </span>
+
     </div>
-  );
+
+    <NavLink
+        to="/dashboard"
+        className="nav-link"
+    >
+        <FaChartPie/>
+
+        Dashboard
+
+    </NavLink>
+
+    <NavLink
+        to="/transactions"
+        className="nav-link"
+    >
+        <FaExchangeAlt/>
+
+        Transactions
+
+    </NavLink>
+
+    <NavLink
+        to="/import"
+        className="nav-link"
+    >
+        <FaFileImport/>
+
+        Import
+
+    </NavLink>
+
+    <NavLink
+        to="/analytics"
+        className="nav-link"
+    >
+        <FaChartLine/>
+
+        Analytics
+
+    </NavLink>
+
+    <NavLink
+        to="/profile"
+        className="nav-link"
+    >
+        <FaUserCircle/>
+
+        Profile
+
+    </NavLink>
+
+    <div className="sidebar-bottom">
+
+        <button
+            className="btn btn-danger w-100"
+            onClick={()=>{
+                localStorage.removeItem("finance_token");
+                window.location="/login";
+            }}
+        >
+
+            <FaSignOutAlt/>
+
+            {" "}Logout
+
+        </button>
+
+    </div>
+
+</div>
+
+    );
+
 }
 
 export default Sidebar;

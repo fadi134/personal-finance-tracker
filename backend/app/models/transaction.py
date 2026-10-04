@@ -1,4 +1,6 @@
-from sqlalchemy import Column, Integer, String, Float, Date
+from sqlalchemy import Column, Integer, String, Float, Date, ForeignKey
+from sqlalchemy.orm import relationship
+
 from app.database.base import Base
 
 
@@ -18,3 +20,16 @@ class Transaction(Base):
     category = Column(String, nullable=True)
 
     source = Column(String, default="Manual")
+
+    # NEW
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False
+    )
+
+    # Relationship
+    user = relationship(
+        "User",
+        back_populates="transactions"
+    )
