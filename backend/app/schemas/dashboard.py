@@ -6,3 +6,6 @@ class DashboardSummary(BaseModel):
     total_expense: float
     balance: float
     total_transactions: int
+    # moved between your own accounts: left out of income and expense above
+    transfers_in: float = 0.0
+    transfers_out: float = 0.0

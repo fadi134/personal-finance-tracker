@@ -1,12 +1,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.exceptions.handlers import register_exception_handlers
-from app.database.init_db import create_tables
 from app.api.routes import (
     transactions,
     import_routes,
     pdf_import,
     dashboard,
+    budgets,
     auth,
 )
 
@@ -25,13 +25,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-create_tables()
 
 app.include_router(auth.router)
 app.include_router(transactions.router)
 app.include_router(import_routes.router)
 app.include_router(pdf_import.router)
 app.include_router(dashboard.router)
+app.include_router(budgets.router)
 register_exception_handlers(app)
 
 

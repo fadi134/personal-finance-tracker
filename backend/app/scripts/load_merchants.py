@@ -1,56 +1,78 @@
 import csv
 import os
 import sys
-
-# Allow imports from app/
+from app.constants.categories import CATEGORIES
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
 from app.database.connection import SessionLocal
 from app.models.merchant import Merchant
 
+CSV_PATH = os.path.join(
+    os.path.dirname(__file__), "..", "app", "data", "merchant_dictionary.csv"
+)
+
+REQUIRED = {"merchant_name", "normalized_name", "category"}
+
+
+def clean(value):
+    return (value or "").strip()
+
 
 db = SessionLocal()
 
-csv_file = os.path.join(
-    os.path.dirname(__file__),
-    "..",
-    "app",
-    "data",
-    "merchant_dictionary.csv"
-)
+try:
+    # autoflush is off, so track rows in a dict instead of re-querying
+    existing = {m.merchant_name: m for m in db.query(Merchant).all()}
+    added = updated = skipped = 0
 
-with open(csv_file, newline="", encoding="utf-8") as file:
+    with open(CSV_PATH, newline="", encoding="utf-8-sig") as file:
+        reader = csv.DictReader(file)
 
-    reader = csv.DictReader(file)
+        missing = REQUIRED - set(reader.fieldnames or [])
+        if missing:
+            raise SystemExit(f"CSV is missing columns: {sorted(missing)}")
 
-    added = 0
-    skipped = 0
+        for row in reader:
+            name = clean(row.get("merchant_name"))
+            normalized = clean(row.get("normalized_name"))
+            category = clean(row.get("category"))
 
-    for row in reader:
+            if not name or not normalized or not category:
+                skipped += 1
+                continue
 
-        exists = db.query(Merchant).filter(
-            Merchant.normalized_name == row["normalized_name"]
-        ).first()
+            if category not in CATEGORIES:
+                unknown[category] = unknown.get(category, 0) + 1
 
-        if exists:
-            skipped += 1
-            continue
+            aliases = ";".join(
+                a.strip() for a in clean(row.get("aliases")).split(";") if a.strip()
+            )
 
-        merchant = Merchant(
-            merchant_name=row["merchant_name"],
-            normalized_name=row["normalized_name"],
-            category=row["category"],
-            subcategory=row["subcategory"],
-            country=row["country"],
-            state=row["state"]
-        )
+            values = dict(
+                normalized_name=normalized,
+                category=category,
+                subcategory=clean(row.get("subcategory")) or None,
+                country=clean(row.get("country")) or "India",
+                state=clean(row.get("state")) or "Kerala",
+                aliases=aliases or None,
+            )
 
-        db.add(merchant)
-        added += 1
+            merchant = existing.get(name)
+
+            if merchant:
+                for key, value in values.items():
+                    setattr(merchant, key, value)
+                updated += 1
+            else:
+                merchant = Merchant(merchant_name=name, **values)
+                db.add(merchant)
+                existing[name] = merchant
+                added += 1
 
     db.commit()
 
-print(f"\nAdded: {added}")
-print(f"Skipped: {skipped}")
-
-db.close()
+    print(f"Added: {added}  Updated: {updated}  Skipped (bad rows): {skipped}")
+    if unknown:
+                    print("Categories not in CATEGORIES:", unknown)
+finally:
+    db.close()

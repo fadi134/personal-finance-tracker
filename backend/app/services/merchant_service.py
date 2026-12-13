@@ -15,57 +15,27 @@ def normalize_description(description: str):
 
     return description
 
-def find_merchant(description: str, db: Session):
-
-    normalized = normalize_description(description)
-
-    merchants = db.query(Merchant).all()
-
-    for merchant in merchants:
-
-        if merchant.normalized_name and merchant.normalized_name.upper() in text:
-
-            return {
-                "merchant": merchant.merchant_name,
-                "category": merchant.category,
-                "subcategory": merchant.subcategory,
-            }
-
-    return None
 
 
 def lookup_merchant(description: str, db: Session):
 
-    text = normalize_description(description)
+    text = f" {normalize_description(description)} "   # padded: matches must be whole words
 
     merchants = db.query(Merchant).all()
 
     for merchant in merchants:
 
-        # Match normalized name
-        if (
-            merchant.normalized_name
-            and merchant.normalized_name.upper() in text
-        ):
-            return merchant
-
-        # Match aliases
+        names = [merchant.normalized_name or ""]
         if merchant.aliases:
+            names.extend(merchant.aliases.split(";"))
 
-            for alias in merchant.aliases.split(";"):
+        for name in names:
+            name = name.strip().upper()
+            if name and f" {name} " in text:
+                return merchant
 
-                alias = alias.strip().upper()
-
-                if alias and alias in text:
-                    return merchant
-        
-    merchant = fuzzy_lookup(description, db)
-
-    if merchant:
-        return merchant
-
+    # fuzzy matching is off until the matcher is rewritten
     return None
-
 
 def fuzzy_lookup(description: str, db: Session):
 

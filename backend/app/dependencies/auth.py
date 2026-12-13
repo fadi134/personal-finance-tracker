@@ -17,29 +17,23 @@ def get_current_user(
 
     credentials_exception = HTTPException(
         status_code=401,
-        detail="Could not validate credentials."
+        detail="Could not validate credentials.",
+        headers={"WWW-Authenticate": "Bearer"},
     )
 
     try:
-        payload = jwt.decode(
-            token,
-            SECRET_KEY,
-            algorithms=[ALGORITHM]
-        )
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
 
-        user_id = payload.get("sub")
-
-        if user_id is None:
+        sub = payload.get("sub")
+        if sub is None:
             raise credentials_exception
 
-    except JWTError:
+        user_id = int(sub)
+
+    except (JWTError, ValueError, TypeError):
         raise credentials_exception
 
-    user = (
-        db.query(User)
-        .filter(User.id == int(user_id))
-        .first()
-    )
+    user = db.query(User).filter(User.id == user_id).first()
 
     if user is None:
         raise credentials_exception

@@ -1,0 +1,321 @@
+description,direction,category
+restaurant dinner,Expense,Food & Dining
+restaurant lunch,Expense,Food & Dining
+restaurant takeaway,Expense,Food & Dining
+restaurant cafe,Expense,Food & Dining
+restaurant meal,Expense,Food & Dining
+restaurant bill,Expense,Food & Dining
+restaurant food,Expense,Food & Dining
+restaurant breakfast,Expense,Food & Dining
+cafe coffee,Expense,Food & Dining
+cafe snacks,Expense,Food & Dining
+cafe tea,Expense,Food & Dining
+cafe sandwich,Expense,Food & Dining
+cafe pastry,Expense,Food & Dining
+bakery cake,Expense,Food & Dining
+bakery bread,Expense,Food & Dining
+bakery pastry,Expense,Food & Dining
+food delivery,Expense,Food & Dining
+food court,Expense,Food & Dining
+pizza restaurant,Expense,Food & Dining
+hotel restaurant,Expense,Food & Dining
+grocery store,Expense,Groceries
+grocery market,Expense,Groceries
+grocery shop,Expense,Groceries
+grocery supermarket,Expense,Groceries
+grocery vegetables,Expense,Groceries
+grocery fruits,Expense,Groceries
+grocery milk,Expense,Groceries
+grocery provisions,Expense,Groceries
+supermarket groceries,Expense,Groceries
+supermarket vegetables,Expense,Groceries
+supermarket household,Expense,Groceries
+supermarket food,Expense,Groceries
+supermarket provisions,Expense,Groceries
+vegetable market,Expense,Groceries
+fruit market,Expense,Groceries
+rice grocery,Expense,Groceries
+milk grocery,Expense,Groceries
+daily grocery,Expense,Groceries
+grocery staples,Expense,Groceries
+grocery checkout,Expense,Groceries
+fuel station petrol,Expense,Transportation
+fuel station diesel,Expense,Transportation
+fuel station filling,Expense,Transportation
+fuel station pump,Expense,Transportation
+petrol pump,Expense,Transportation
+petrol refill,Expense,Transportation
+diesel refill,Expense,Transportation
+bus ticket,Expense,Transportation
+bus fare,Expense,Transportation
+metro ticket,Expense,Transportation
+metro fare,Expense,Transportation
+train ticket,Expense,Transportation
+railway ticket,Expense,Transportation
+taxi fare,Expense,Transportation
+taxi ride,Expense,Transportation
+auto rickshaw fare,Expense,Transportation
+parking fee,Expense,Transportation
+toll plaza,Expense,Transportation
+transport bus pass,Expense,Transportation
+cab ride,Expense,Transportation
+house rent,Expense,Housing & Rent
+monthly rent,Expense,Housing & Rent
+apartment rent,Expense,Housing & Rent
+flat rent,Expense,Housing & Rent
+room rent,Expense,Housing & Rent
+hostel rent,Expense,Housing & Rent
+residential rent,Expense,Housing & Rent
+landlord rent,Expense,Housing & Rent
+rent payment house,Expense,Housing & Rent
+rent advance,Expense,Housing & Rent
+rent maintenance,Expense,Housing & Rent
+rental apartment,Expense,Housing & Rent
+rental house,Expense,Housing & Rent
+rental flat,Expense,Housing & Rent
+housing maintenance,Expense,Housing & Rent
+housing society fee,Expense,Housing & Rent
+apartment maintenance,Expense,Housing & Rent
+house rental,Expense,Housing & Rent
+room rental,Expense,Housing & Rent
+rent accommodation,Expense,Housing & Rent
+electricity bill,Expense,Utilities
+electricity charges,Expense,Utilities
+electricity prepaid,Expense,Utilities
+electricity recharge,Expense,Utilities
+electricity supply,Expense,Utilities
+water bill,Expense,Utilities
+water charges,Expense,Utilities
+water supply bill,Expense,Utilities
+gas cylinder,Expense,Utilities
+gas utility bill,Expense,Utilities
+internet bill,Expense,Utilities
+internet broadband,Expense,Utilities
+broadband bill,Expense,Utilities
+broadband recharge,Expense,Utilities
+mobile recharge,Expense,Utilities
+mobile postpaid bill,Expense,Utilities
+telephone bill,Expense,Utilities
+utility bill,Expense,Utilities
+utility electricity,Expense,Utilities
+utility water,Expense,Utilities
+pharmacy medicine,Expense,Healthcare
+pharmacy tablets,Expense,Healthcare
+pharmacy prescription,Expense,Healthcare
+pharmacy medical,Expense,Healthcare
+pharmacy health,Expense,Healthcare
+hospital consultation,Expense,Healthcare
+hospital bill,Expense,Healthcare
+hospital treatment,Expense,Healthcare
+hospital outpatient,Expense,Healthcare
+hospital admission,Expense,Healthcare
+doctor consultation,Expense,Healthcare
+doctor appointment,Expense,Healthcare
+clinic consultation,Expense,Healthcare
+clinic treatment,Expense,Healthcare
+clinic fees,Expense,Healthcare
+dental clinic,Expense,Healthcare
+medical laboratory,Expense,Healthcare
+blood test laboratory,Expense,Healthcare
+medical checkup,Expense,Healthcare
+diagnostic laboratory,Expense,Healthcare
+school tuition,Expense,Education
+school fees,Expense,Education
+school admission,Expense,Education
+school exam fees,Expense,Education
+school books,Expense,Education
+college tuition,Expense,Education
+college fees,Expense,Education
+college admission,Expense,Education
+college exam,Expense,Education
+college course,Expense,Education
+university tuition,Expense,Education
+university fees,Expense,Education
+university exam,Expense,Education
+tuition class,Expense,Education
+tuition fee,Expense,Education
+coaching classes,Expense,Education
+coaching institute,Expense,Education
+education course,Expense,Education
+education fees,Expense,Education
+online course tuition,Expense,Education
+clothing store,Expense,Shopping
+clothing shop,Expense,Shopping
+clothing purchase,Expense,Shopping
+clothing boutique,Expense,Shopping
+clothing outlet,Expense,Shopping
+shoe store,Expense,Shopping
+shoe shop,Expense,Shopping
+footwear outlet,Expense,Shopping
+electronics store,Expense,Shopping
+electronics shop,Expense,Shopping
+electronics purchase,Expense,Shopping
+mobile phone purchase,Expense,Shopping
+furniture store,Expense,Shopping
+furniture shop,Expense,Shopping
+home appliance,Expense,Shopping
+appliance store,Expense,Shopping
+department store clothing,Expense,Shopping
+fashion store,Expense,Shopping
+fashion outlet,Expense,Shopping
+shopping apparel,Expense,Shopping
+cinema ticket,Expense,Entertainment
+cinema movie,Expense,Entertainment
+cinema theatre,Expense,Entertainment
+cinema admission,Expense,Entertainment
+movie ticket,Expense,Entertainment
+movie theatre,Expense,Entertainment
+movie streaming,Expense,Entertainment
+video streaming,Expense,Entertainment
+music streaming,Expense,Entertainment
+music subscription,Expense,Entertainment
+streaming subscription,Expense,Entertainment
+streaming video,Expense,Entertainment
+concert ticket,Expense,Entertainment
+concert admission,Expense,Entertainment
+amusement park,Expense,Entertainment
+theme park ticket,Expense,Entertainment
+gaming subscription,Expense,Entertainment
+gaming arcade,Expense,Entertainment
+theatre ticket,Expense,Entertainment
+entertainment show,Expense,Entertainment
+loan installment,Expense,EMI & Loans
+loan repayment,Expense,EMI & Loans
+loan emi,Expense,EMI & Loans
+loan principal,Expense,EMI & Loans
+loan installment due,Expense,EMI & Loans
+loan payment,Expense,EMI & Loans
+personal loan emi,Expense,EMI & Loans
+home loan emi,Expense,EMI & Loans
+vehicle loan emi,Expense,EMI & Loans
+education loan emi,Expense,EMI & Loans
+monthly emi,Expense,EMI & Loans
+emi installment,Expense,EMI & Loans
+emi debit,Expense,EMI & Loans
+emi repayment,Expense,EMI & Loans
+emi deduction,Expense,EMI & Loans
+finance installment,Expense,EMI & Loans
+loan auto debit,Expense,EMI & Loans
+car loan repayment,Expense,EMI & Loans
+housing loan installment,Expense,EMI & Loans
+consumer loan installment,Expense,EMI & Loans
+mutual fund sip,Expense,Investments & Savings
+mutual fund purchase,Expense,Investments & Savings
+mutual fund investment,Expense,Investments & Savings
+mutual fund subscription,Expense,Investments & Savings
+mutual fund units,Expense,Investments & Savings
+sip investment,Expense,Investments & Savings
+sip installment,Expense,Investments & Savings
+sip contribution,Expense,Investments & Savings
+stock purchase,Expense,Investments & Savings
+stock brokerage,Expense,Investments & Savings
+equity investment,Expense,Investments & Savings
+equity purchase,Expense,Investments & Savings
+fixed deposit creation,Expense,Investments & Savings
+fixed deposit investment,Expense,Investments & Savings
+recurring deposit installment,Expense,Investments & Savings
+recurring deposit savings,Expense,Investments & Savings
+investment account,Expense,Investments & Savings
+investment contribution,Expense,Investments & Savings
+investment units,Expense,Investments & Savings
+investment portfolio,Expense,Investments & Savings
+birthday gift,Expense,Personal & Gifts
+wedding gift,Expense,Personal & Gifts
+anniversary gift,Expense,Personal & Gifts
+gift purchase,Expense,Personal & Gifts
+gift shop,Expense,Personal & Gifts
+gift hamper,Expense,Personal & Gifts
+gift voucher,Expense,Personal & Gifts
+flower bouquet gift,Expense,Personal & Gifts
+personal grooming,Expense,Personal & Gifts
+personal care,Expense,Personal & Gifts
+personal hygiene,Expense,Personal & Gifts
+hair salon,Expense,Personal & Gifts
+haircut salon,Expense,Personal & Gifts
+salon haircut,Expense,Personal & Gifts
+salon service,Expense,Personal & Gifts
+beauty parlour,Expense,Personal & Gifts
+beauty treatment,Expense,Personal & Gifts
+spa service,Expense,Personal & Gifts
+barber haircut,Expense,Personal & Gifts
+barber shop,Expense,Personal & Gifts
+salary credit,Income,Income
+monthly salary,Income,Income
+payroll salary,Income,Income
+salary employer,Income,Income
+salary wages,Income,Income
+wages credit,Income,Income
+wages payment,Income,Income
+freelance earnings,Income,Income
+freelance invoice,Income,Income
+freelance work,Income,Income
+consulting fee,Income,Income
+consulting income,Income,Income
+consulting invoice,Income,Income
+professional income,Income,Income
+professional fees,Income,Income
+business income,Income,Income
+business revenue,Income,Income
+service earnings,Income,Income
+contract earnings,Income,Income
+contract income,Income,Income
+purchase refund,Income,Refunds
+order refund,Income,Refunds
+product refund,Income,Refunds
+merchant refund,Income,Refunds
+ticket refund,Income,Refunds
+booking refund,Income,Refunds
+cancelled order refund,Income,Refunds
+return refund,Income,Refunds
+returned product refund,Income,Refunds
+fee refund,Income,Refunds
+refund credit,Income,Refunds
+refund processed,Income,Refunds
+payment reversal,Income,Refunds
+order reversal,Income,Refunds
+transaction reversal,Income,Refunds
+failed purchase reversal,Income,Refunds
+cancelled ticket reversal,Income,Refunds
+returned goods credit,Income,Refunds
+reversal credit,Income,Refunds
+refund amount,Income,Refunds
+birthday gift received,Income,Personal & Gifts
+wedding gift received,Income,Personal & Gifts
+anniversary gift received,Income,Personal & Gifts
+family gift,Income,Personal & Gifts
+gift money,Income,Personal & Gifts
+gift received,Income,Personal & Gifts
+festival gift,Income,Personal & Gifts
+personal gift,Income,Personal & Gifts
+gift credit,Income,Personal & Gifts
+cash gift,Income,Personal & Gifts
+gift from family,Income,Personal & Gifts
+birthday money,Income,Personal & Gifts
+wedding money,Income,Personal & Gifts
+festival money,Income,Personal & Gifts
+family allowance,Income,Personal & Gifts
+personal allowance,Income,Personal & Gifts
+gift contribution,Income,Personal & Gifts
+gift remittance,Income,Personal & Gifts
+gift amount,Income,Personal & Gifts
+gift deposit,Income,Personal & Gifts
+mutual fund redemption,Income,Investments & Savings
+mutual fund payout,Income,Investments & Savings
+mutual fund dividend,Income,Investments & Savings
+mutual fund proceeds,Income,Investments & Savings
+fund redemption,Income,Investments & Savings
+fund dividend,Income,Investments & Savings
+equity dividend,Income,Investments & Savings
+equity sale,Income,Investments & Savings
+stock sale,Income,Investments & Savings
+stock dividend,Income,Investments & Savings
+investment redemption,Income,Investments & Savings
+investment payout,Income,Investments & Savings
+investment proceeds,Income,Investments & Savings
+investment dividend,Income,Investments & Savings
+fixed deposit maturity,Income,Investments & Savings
+deposit maturity proceeds,Income,Investments & Savings
+recurring deposit maturity,Income,Investments & Savings
+redemption proceeds,Income,Investments & Savings
+dividend credit,Income,Investments & Savings
+dividend payout,Income,Investments & Savings

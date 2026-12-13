@@ -137,7 +137,6 @@ def import_transactions(
 
     db.commit()
 
-    db.commit()
 
     return {
         "total_rows": len(data),

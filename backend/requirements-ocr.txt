@@ -1,0 +1,6 @@
+# Optional scanned-PDF support; install the Tesseract executable separately.
+PyMuPDF>=1.26,<2
+pytesseract>=0.3.13,<0.4
+opencv-python-headless>=4.10,<5
+numpy>=2,<3
+Pillow>=10,<13

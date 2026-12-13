@@ -1,6 +1,8 @@
 from app.database.connection import SessionLocal
 from app.services.merchant_service import lookup_merchant
-
+import app.models.user
+import app.models.transaction
+import app.models.merchant
 db = SessionLocal()
 
 tests = [
