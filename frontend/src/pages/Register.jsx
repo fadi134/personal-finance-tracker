@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { validateNewPassword } from "../utils/passwordValidation";
 import { getApiError } from "../utils/apiError";
 import { registerUser } from "../services/authService";
 
@@ -28,6 +29,8 @@ function Register() {
 
         if (loading) return;
         if (formData.username.trim().length < 3) { setError("Username must contain at least 3 characters."); return; }
+        const passwordError = validateNewPassword(formData.password);
+        if (passwordError) { setError(passwordError); return; }
         setLoading(true);
         setError("");
         setMessage("");
@@ -103,13 +106,13 @@ function Register() {
                         type="password"
                         name="password"
                         minLength={8}
-                        maxLength={72}
                         autoComplete="new-password"
                         value={formData.password}
                         onChange={handleChange}
                         required
                     />
 
+                    <p className="small text-muted">Password: at least 8 characters, maximum 72 UTF-8 bytes.</p>
                     <button
                         className="btn btn-success w-100"
                         disabled={loading}

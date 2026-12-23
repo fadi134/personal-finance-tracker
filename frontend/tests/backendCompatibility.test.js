@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {passwordBytes,validateNewPassword} from '../src/utils/passwordValidation.js';
+import {classifyImportError,isOcrPreview} from '../src/utils/importError.js';
+const err=(status,detail)=>({response:{status,data:{detail}}});
+test('ASCII password boundary',()=>{assert.equal(validateNewPassword('a'.repeat(72)),'');assert.match(validateNewPassword('a'.repeat(73)),/72/);});
+test('UTF-8 multibyte boundary',()=>{assert.equal(passwordBytes('😀'.repeat(18)),72);assert.equal(validateNewPassword('😀'.repeat(18)),'');assert.match(validateNewPassword('😀'.repeat(19)),/72/);assert.match(validateNewPassword('é'.repeat(37)),/72/);});
+test('minimum password length',()=>assert.match(validateNewPassword('😀'.repeat(7)),/8/));
+test('opaque OCR token',()=>{for(const token of ['x','abc.def.ghi','x'.repeat(500)])assert.ok(isOcrPreview({confirmation_required:true,transactions:[],ocr_preview_token:token}));assert.ok(!isOcrPreview({confirmation_required:true,transactions:[],ocr_preview_token:123}));});
+test('expired or mismatched confirmation requires fresh preview',()=>{assert.ok(classifyImportError(err(409,'Mismatch'),true).refreshPreview);assert.ok(classifyImportError(err(400,'Token expired'),true).refreshPreview);assert.ok(!classifyImportError(err(409,'Mismatch'),false).refreshPreview);});
+test('database contention distinct from OCR unavailable',()=>{assert.ok(classifyImportError(err(503,'Database is busy')).databaseBusy);assert.ok(classifyImportError(err(503,'OCR unavailable')).ocrUnavailable);assert.ok(!classifyImportError(err(503,'Service unavailable')).databaseBusy);});
+test('structured validation details retained',()=>{const result=classifyImportError(err(422,{message:'Invalid rows',errors:['row 1'],warnings:['row 2']}));assert.equal(result.message,'Invalid rows');assert.deepEqual(result.details,['row 1','row 2']);});
+test('status fallbacks and backend messages',()=>{for(const status of [400,401,409,413,422,503,500]){assert.ok(classifyImportError(err(status,undefined)).message);assert.equal(classifyImportError(err(status,'Specific error')).message,'Specific error');}});

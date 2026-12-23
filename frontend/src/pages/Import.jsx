@@ -2,7 +2,7 @@ import {useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
 import {uploadPDF,uploadCSV} from '../services/importService';
-import {getApiError} from '../utils/apiError';
+import {classifyImportError,isOcrPreview} from '../utils/importError';
 import {validateFile,importSummary} from '../utils/importResult';
 
 export default function Import(){
@@ -17,29 +17,39 @@ export default function Import(){
     const [preview,setPreview]=useState(null);
     const [verified,setVerified]=useState(false);
     const [result,setResult]=useState(null);
+    const [retry,setRetry]=useState(null);
     const lock=useRef(false);
     const input=useRef(null);
-    function reset(){setError('');setDetails([]);setCanSkip(false);setPreview(null);setVerified(false);setResult(null);}
-    async function submit({skip=false,confirm=false}={}){
+    function reset(){setRetry(null);setError('');setDetails([]);setCanSkip(false);setPreview(null);setVerified(false);setResult(null);}
+    async function submit({skip=false,confirm=false,retryApproved=false}={}){
         if(lock.current)return;
         const invalid=validateFile(file,type); if(invalid){setError(invalid);return;}
         if(confirm && (!verified || !preview?.ocr_preview_token))return;
-        if(skip && (!canSkip || !window.confirm('Import valid CSV rows and skip invalid rows?')))return;
-        lock.current=true;setBusy(true);setError('');setDetails([]);setCanSkip(false);setResult(null);
+        if(skip && ((!canSkip && !retryApproved) || !window.confirm('Import valid CSV rows and skip invalid rows?')))return;
+        lock.current=true;setRetry(null);setBusy(true);setError('');setDetails([]);setCanSkip(false);setResult(null);
         try{
             const data=type==='pdf'?await uploadPDF(file,bank,password,confirm?preview.ocr_preview_token:''):await uploadCSV(file,skip);
             if(data.confirmation_required){
-                if(!Array.isArray(data.transactions)||!data.ocr_preview_token)throw new Error('Invalid OCR preview');
+                if(!isOcrPreview(data))throw new Error('Invalid OCR preview');
                 setPreview(data);setVerified(false);
             }else{
+                if(type==='pdf' && data.confirmation_required!==false) throw new Error('Missing PDF confirmation status');
                 setResult({...data,counts:importSummary(data,type)});setPreview(null);setVerified(false);setPassword('');setFile(null);if(input.current)input.current.value='';
             }
         }catch(e){
             const d=e.response?.data?.detail;
-            setError(typeof d?.message==='string'?d.message:getApiError(e,'Import failed or its outcome is uncertain. Check Transactions before retrying.'));
-            setDetails([...(Array.isArray(d?.errors)?d.errors:[]),...(Array.isArray(d?.warnings)?d.warnings:[])]);
+            const failure=classifyImportError(e,confirm);
+            setError(failure.message);
+            setDetails(failure.details);
+            if(failure.refreshPreview){
+                setPreview(null);setVerified(false);
+                setError(failure.message+' Request a fresh preview and verify it again.');
+                setRetry({refresh:true});
+            }else if(failure.databaseBusy || failure.ocrUnavailable){
+                setRetry({skip,confirm});
+            }
             setCanSkip(type==='csv' && !skip && e.response?.status===422 && typeof d?.message==='string' && d.message.includes('skip_invalid=true'));
-            if(confirm){setPreview(null);setVerified(false);}
+            if(confirm && !failure.databaseBusy && !failure.ocrUnavailable){setPreview(null);setVerified(false);}
         }finally{lock.current=false;setBusy(false);}
     }
     const messages=(items)=>Array.isArray(items)&&items.length>0&&<ul className="mb-0">{items.map((v,i)=><li key={i}>{String(v)}</li>)}</ul>;
@@ -54,7 +64,7 @@ export default function Import(){
             </fieldset>
         </form>
         {busy&&<p role="status">Processing statement. Please wait.</p>}
-        {error&&<div className="alert alert-danger" role="alert">{error}{messages(details)}{canSkip&&<button className="btn btn-outline-danger mt-2" disabled={busy} onClick={()=>submit({skip:true})}>Import valid rows only</button>}</div>}
+        {error&&<div className="alert alert-danger" role="alert">{error}{messages(details)}{retry&&<div><button type="button" className="btn btn-outline-primary mt-2" disabled={busy || (retry.confirm && !verified)} onClick={()=>{if(retry.skip){submit({skip:true,retryApproved:true});}else submit({confirm:!!retry.confirm});}}>{retry.refresh?'Request fresh preview':'Retry import'}</button></div>}{canSkip&&<button className="btn btn-outline-danger mt-2" disabled={busy} onClick={()=>submit({skip:true})}>Import valid rows only</button>}</div>}
         {preview&&<section className="card p-3 mb-4"><h4>Verify scanned statement</h4><p>{preview.message} OCR pages: {preview.ocr_pages?.join(', ')}. Parsed: {preview.parsed}. Nothing imported yet.</p>{messages(preview.warnings)}<div className="table-responsive"><table className="table table-sm"><thead><tr>{['Date','Original description','Type','Amount','Balance','Reference','Warnings'].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{preview.transactions.map((r,i)=><tr key={i}><td>{r.date}</td><td>{r.raw_description||r.description}</td><td>{r.transaction_type}</td><td>{r.amount}</td><td>{r.balance??'—'}</td><td>{r.external_ref??'—'}</td><td>{r.warnings?.join('; ')}</td></tr>)}</tbody></table></div><label className="mb-3"><input type="checkbox" checked={verified} disabled={busy} onChange={e=>setVerified(e.target.checked)}/> I checked every extracted transaction against the original statement.</label><div className="d-flex gap-2"><button className="btn btn-primary" disabled={!verified||busy} onClick={()=>submit({confirm:true})}>Confirm import</button><button className="btn btn-outline-secondary" disabled={busy} onClick={()=>{reset();setPassword('');setFile(null);if(input.current)input.current.value='';}}>Discard preview</button></div></section>}
         {result&&<section className="card p-3"><h4>Import completed</h4><p>{result.message||result.filename} {result.extraction_method&&` · ${result.extraction_method} extraction`}</p><div className="row g-2">{Object.entries(result.counts).filter(([,v])=>v!=null).map(([k,v])=><div className="col-6 col-md-4" key={k}><div className="border rounded p-3"><strong className="fs-4">{v}</strong><div className="text-capitalize">{k==='review'?'Needs review':k==='merged'?'Merged with manual':k}</div></div></div>)}</div>{messages(result.warnings)}{messages(result.errors)}<div className="d-flex gap-2 mt-3"><Link className="btn btn-outline-primary" to="/transactions">Transactions</Link><Link className="btn btn-primary" to="/review">Review Centre</Link></div></section>}
     </MainLayout>;

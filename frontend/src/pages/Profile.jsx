@@ -3,6 +3,7 @@ import "../styles/profile.css";
 import MainLayout from "../layouts/MainLayout";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { validateNewPassword, passwordBytes } from "../utils/passwordValidation";
 import { getApiError } from "../utils/apiError";
 import { changePassword } from "../services/passwordService";
 import {
@@ -28,7 +29,10 @@ function Profile() {
 
     const handlePasswordChange = async () => {
 
-        if (newPassword.length < 8 || newPassword.length > 72) { alert("New password must be 8–72 characters."); return; }
+        if (!currentPassword) { alert("Enter your current password."); return; }
+        if (passwordBytes(currentPassword) > 72) { alert("Current password must not exceed 72 UTF-8 bytes."); return; }
+        const passwordError = validateNewPassword(newPassword);
+        if (passwordError) { alert(passwordError); return; }
         if (newPassword !== confirmPassword) {
             alert("New passwords do not match.");
             return;
@@ -180,6 +184,7 @@ function Profile() {
                                 <input
                                     type="password"
                                     className="form-control"
+                                    autoComplete="current-password"
                                     value={currentPassword}
                                     onChange={(e) =>
                                         setCurrentPassword(e.target.value)
@@ -199,6 +204,7 @@ function Profile() {
                                 <input
                                     type="password"
                                     className="form-control"
+                                    autoComplete="new-password"
                                     value={newPassword}
                                     onChange={(e) =>
                                         setNewPassword(e.target.value)
@@ -218,6 +224,7 @@ function Profile() {
                                 <input
                                     type="password"
                                     className="form-control"
+                                    autoComplete="new-password"
                                     value={confirmPassword}
                                     onChange={(e) =>
                                         setConfirmPassword(e.target.value)
@@ -226,6 +233,7 @@ function Profile() {
 
                             </div>
 
+                            <p className="small text-muted">New password: at least 8 characters, maximum 72 UTF-8 bytes.</p>
                             <button
                                 className="btn btn-primary px-4"
                                 onClick={handlePasswordChange}
