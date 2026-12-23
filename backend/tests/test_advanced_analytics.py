@@ -167,7 +167,7 @@ def test_read_only_and_current_values(ledger):
 
 
 def test_authenticated_route(ledger, monkeypatch):
-    pytest.importorskip('jose')
+    pytest.importorskip('jwt')
     pytest.importorskip('httpx')
     monkeypatch.setenv('SECRET_KEY', 'analytics-test-only')
     from fastapi import FastAPI

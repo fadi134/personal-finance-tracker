@@ -5,7 +5,7 @@ from app.database.connection import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.parsers.csv_parser import parse_csv
-from app.services.statement_import_service import save_parsed_rows
+from app.services.statement_import_service import ImportBusyError, save_parsed_rows
 
 MAX_CSV_BYTES = 5 * 1024 * 1024
 
@@ -48,7 +48,10 @@ def upload_csv(
             detail={"message": "No transactions found in the file.", "errors": result.errors[:50]},
         )
 
-    summary = save_parsed_rows(db, result.rows, current_user.id, source="CSV")
+    try:
+        summary = save_parsed_rows(db, result.rows, current_user.id, source="CSV")
+    except ImportBusyError as exc:
+        raise HTTPException(status_code=503, detail=str(exc), headers={"Retry-After": "1"}) from exc
 
     skipped_invalid = len(result.errors)
 

@@ -13,8 +13,11 @@ from app.parsers.ocr_reader import OcrError, OcrUnavailable
 from app.parsers.statement_reader import read_statement
 from app.parsers.pdf_reader import PdfPasswordError
 from app.parsers.registry import PARSERS
-from app.services.statement_import_service import save_parsed_rows
+from app.services.statement_import_service import ImportBusyError, save_parsed_rows, validate_parsed_money
+from app.utils.money_validation import InvalidStatementMoney
 from app.utils.logger import logger
+from app.utils.jwt import SECRET_KEY
+from app.utils.ocr_confirmation import issue_preview_token, verify_preview_token
 
 MAX_PDF_BYTES = 10 * 1024 * 1024
 
@@ -49,6 +52,10 @@ def import_pdf(
     if len(pdf_bytes) > MAX_PDF_BYTES:
         raise HTTPException(status_code=413, detail="PDF is larger than 10 MB.")
 
+    # An extension or client-supplied MIME type is not proof of PDF content.
+    if b"%PDF-" not in pdf_bytes[:1024]:
+        raise HTTPException(status_code=400, detail="File is not a valid PDF.")
+
     try:
         read = read_statement(bank_key, pdf_bytes, password or None)
     except PdfPasswordError as exc:
@@ -57,8 +64,8 @@ def import_pdf(
         raise HTTPException(status_code=503, detail=str(exc))
     except (FederalPdfError, OcrError) as exc:
         raise HTTPException(status_code=422, detail=str(exc))
-    except Exception:
-        logger.exception("Could not read uploaded PDF")
+    except Exception as exc:
+        logger.warning("Could not read uploaded PDF (%s)", type(exc).__name__)
         raise HTTPException(status_code=400, detail="Could not read this PDF.")
 
     result = read.result
@@ -82,6 +89,11 @@ def import_pdf(
             },
         )
 
+    try:
+        validate_parsed_money(result.rows)
+    except InvalidStatementMoney as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
     extraction_method = "ocr" if read.ocr_pages else "text"
     if read.ocr_pages:
         # Preview is read-only. Bind confirmation to this user, bank, file, and
@@ -90,8 +102,8 @@ def import_pdf(
         preview_rows = [asdict(row) for row in result.rows]
         payload = json.dumps([current_user.id, bank_key, hashlib.sha256(pdf_bytes).hexdigest(),
                               preview_rows], default=str, sort_keys=True)
-        token = hashlib.sha256(payload.encode()).hexdigest()
-        if ocr_preview_token != token:
+        if not verify_preview_token(ocr_preview_token, payload, SECRET_KEY):
+            token = issue_preview_token(payload, SECRET_KEY)
             return {
                 "message": "Verify every OCR transaction against the original statement, then confirm.",
                 "bank": bank_key,
@@ -107,7 +119,10 @@ def import_pdf(
     elif ocr_preview_token:
         raise HTTPException(status_code=409, detail="OCR preview no longer matches this file.")
 
-    summary = save_parsed_rows(db, result.rows, current_user.id, source="PDF")
+    try:
+        summary = save_parsed_rows(db, result.rows, current_user.id, source="PDF")
+    except ImportBusyError as exc:
+        raise HTTPException(status_code=503, detail=str(exc), headers={"Retry-After": "1"}) from exc
 
     return {
         "message": "PDF import completed.",

@@ -1,0 +1,114 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "sqlalchemy": "2.0.50",
+    "sqlite": "3.46.1",
+    "platform": "Linux isolated test environment"
+  },
+  "before": {
+    "repeats": 5,
+    "ledger_rows": 12300,
+    "merchant_rows": 6210,
+    "duplicate_upload_rows": 300,
+    "manual_candidates": 4000,
+    "manual_incoming": 1000,
+    "measurements": {
+      "dashboard_summary": {
+        "median_ms": 13.4,
+        "select_count": 6,
+        "sql_count": 6,
+        "python_peak_kib": 18.5,
+        "result_sha256": "2e05de8567653679c004c0b03af39f7236f2117df4090d54ecd8481fdc22f881"
+      },
+      "monthly_expenses": {
+        "median_ms": 9.065,
+        "select_count": 2,
+        "sql_count": 2,
+        "python_peak_kib": 27.9,
+        "result_sha256": "7d2d1c4c276131699910c01b935a6d20040b4565088d83c5facaf640680eac1c"
+      },
+      "digital_twin_profile": {
+        "median_ms": 295.33,
+        "select_count": 3,
+        "sql_count": 3,
+        "python_peak_kib": 25892.7,
+        "result_sha256": "2ad211e35f4d0428830678c8956bc323f326cef2f86c184b64cfdccc56f41340"
+      },
+      "duplicate_reimport": {
+        "median_ms": 78.576,
+        "select_count": 4,
+        "sql_count": 4,
+        "python_peak_kib": 13138.5,
+        "result_sha256": "6abb1231d2e50cda88b69fc4ce6b3b5b8cf27160f84ce6cc2d9dbf8d35f8965c"
+      },
+      "manual_matching": {
+        "median_ms": 1446.36,
+        "select_count": 0,
+        "sql_count": 0,
+        "python_peak_kib": 2007.0,
+        "result_sha256": "e100046d0d0ff1ff2fbdf7a3ad72145412f5405c6837a6cc19d356571b570bb4"
+      }
+    },
+    "query_plans": {
+      "user_date": [
+        "SEARCH transactions USING INDEX ix_txn_user_date (user_id=? AND date>? AND date<?)"
+      ],
+      "user_ref": [
+        "SEARCH transactions USING COVERING INDEX sqlite_autoindex_transactions_1 (user_id=? AND external_ref=?)"
+      ]
+    }
+  },
+  "after": {
+    "repeats": 5,
+    "ledger_rows": 12300,
+    "merchant_rows": 6210,
+    "duplicate_upload_rows": 300,
+    "manual_candidates": 4000,
+    "manual_incoming": 1000,
+    "measurements": {
+      "dashboard_summary": {
+        "median_ms": 5.262,
+        "select_count": 1,
+        "sql_count": 1,
+        "python_peak_kib": 28.7,
+        "result_sha256": "2e05de8567653679c004c0b03af39f7236f2117df4090d54ecd8481fdc22f881"
+      },
+      "monthly_expenses": {
+        "median_ms": 7.724,
+        "select_count": 1,
+        "sql_count": 1,
+        "python_peak_kib": 30.5,
+        "result_sha256": "7d2d1c4c276131699910c01b935a6d20040b4565088d83c5facaf640680eac1c"
+      },
+      "digital_twin_profile": {
+        "median_ms": 71.859,
+        "select_count": 3,
+        "sql_count": 3,
+        "python_peak_kib": 3168.1,
+        "result_sha256": "2ad211e35f4d0428830678c8956bc323f326cef2f86c184b64cfdccc56f41340"
+      },
+      "duplicate_reimport": {
+        "median_ms": 1.474,
+        "select_count": 1,
+        "sql_count": 2,
+        "python_peak_kib": 101.9,
+        "result_sha256": "6abb1231d2e50cda88b69fc4ce6b3b5b8cf27160f84ce6cc2d9dbf8d35f8965c"
+      },
+      "manual_matching": {
+        "median_ms": 7.88,
+        "select_count": 0,
+        "sql_count": 0,
+        "python_peak_kib": 2265.7,
+        "result_sha256": "e100046d0d0ff1ff2fbdf7a3ad72145412f5405c6837a6cc19d356571b570bb4"
+      }
+    },
+    "query_plans": {
+      "user_date": [
+        "SEARCH transactions USING INDEX ix_txn_user_date (user_id=? AND date>? AND date<?)"
+      ],
+      "user_ref": [
+        "SEARCH transactions USING COVERING INDEX sqlite_autoindex_transactions_1 (user_id=? AND external_ref=?)"
+      ]
+    }
+  }
+}

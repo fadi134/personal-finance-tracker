@@ -131,7 +131,7 @@ def test_invalid_history(db):
 
 
 def test_authenticated_routes(db, monkeypatch):
-    pytest.importorskip('jose')
+    pytest.importorskip('jwt')
     pytest.importorskip('httpx')
     monkeypatch.setenv('SECRET_KEY','budget-test-only')
     from fastapi import FastAPI

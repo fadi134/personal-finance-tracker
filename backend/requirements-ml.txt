@@ -1,1 +1,4 @@
+# Required for ML intent classification and offline category model training/evaluation.
 scikit-learn>=1.5,<2
+numpy>=2,<3
+scipy>=1.14,<2

@@ -1,0 +1,8 @@
+# Complete development and regression-test environment.
+-r requirements.txt
+-r requirements-ml.txt
+-r requirements-ocr.txt
+pytest>=8,<10
+httpx>=0.28,<1
+reportlab>=4,<6
+pytest-cov>=6,<8

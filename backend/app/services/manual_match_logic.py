@@ -5,6 +5,7 @@ Pure logic: no database here.
 A match needs the same amount, the same direction and a date within WINDOW_DAYS (banks
 sometimes post a day later than you paid). Each hand-typed row can match at most ONE
 statement row, so two real 50-rupee teas stay two rows."""
+from collections import defaultdict, deque
 from datetime import date as _date
 from decimal import Decimal
 
@@ -36,6 +37,31 @@ def find_manual_match(row, manual_rows, used_ids=(), window_days: int = WINDOW_D
         if best is None or rank < best[0]:
             best = (rank, t)
     return best[1] if best else None
+
+
+class ManualMatchIndex:
+    """Consume matches with the same (date gap, id) ordering as the linear scan.
+
+    Index by amount, direction and day, so repeated identical payments also
+    require only a constant number of bucket lookups per statement row.
+    """
+    def __init__(self, manual_rows):
+        self.buckets = defaultdict(deque)
+        for row in sorted(manual_rows, key=lambda row: row.id):
+            key = (row.transaction_type, Decimal(str(row.amount)), row.date.toordinal())
+            self.buckets[key].append(row)
+
+    def take(self, row):
+        prefix = (row.transaction_type, Decimal(str(row.amount)))
+        day = row.date.toordinal()
+        best = None
+        for offset in range(-WINDOW_DAYS, WINDOW_DAYS + 1):
+            bucket = self.buckets.get((*prefix, day + offset))
+            if bucket:
+                rank = (abs(offset), bucket[0].id)
+                if best is None or rank < best[0]:
+                    best = rank, bucket
+        return best[1].popleft() if best else None
 
 
 def merge_into_manual(t, row, source: str) -> bool:

@@ -66,7 +66,7 @@ def evaluate(rows) -> dict:
     import numpy as np
     from scipy.sparse import csr_matrix, hstack
     from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.linear_model import LogisticRegression
+    from app.utils.ml_compat import make_logistic_regression
 
     predictions = []                                   # (true, ml_label, confidence, majority_label)
 
@@ -95,7 +95,7 @@ def evaluate(rows) -> dict:
                 predictions.append((r["label"], fitting[0] if fitting else None, 0.0, fitting[0] if fitting else None))
             continue
 
-        model = LogisticRegression(C=5.0, max_iter=2000)
+        model = make_logistic_regression(C=5.0, max_iter=2000)
         model.fit(X_train, y_train)
         classes = list(model.classes_)
         probabilities = model.predict_proba(X_test)

@@ -163,7 +163,7 @@ def test_bulk_selection_validation():
 
 
 def test_authenticated_http_actions(store, monkeypatch):
-    pytest.importorskip("jose")
+    pytest.importorskip("jwt")
     pytest.importorskip("httpx")
     from fastapi import FastAPI
     from fastapi.testclient import TestClient

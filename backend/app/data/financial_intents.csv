@@ -167,3 +167,283 @@ what is my credit score,unsupported,train
 tell me a recipe,unsupported,train
 send money to my friend,unsupported,test
 what is the capital of France,unsupported,test
+total debit amount,spending,train
+expense total for the month,spending,train
+money paid out this week,spending,train
+all outgoing payments added up,spending,train
+show all expenses combined,spending,train
+how much have i spent so far,spending,train
+what is my cumulative expenditure,spending,train
+calculate total money out,spending,train
+add up my purchases,spending,train
+total expenses in rupees,spending,train
+how much cash went out of my account,spending,train
+sum of all my outgoing amounts,spending,train
+show monthly expense total,spending,train
+overall amount spent till now,spending,train
+my aggregate outlay,spending,train
+total debits recorded,spending,train
+how much money did I use,spending,train
+spnding total plz,spending,train
+expense totl this month,spending,train
+monthly spending figure,spending,train
+total credits recorded,income,train
+how much have i earned so far,income,train
+money received during the month,income,train
+show combined incoming payments,income,train
+calculate total earnings,income,train
+amount of money coming into my account,income,train
+all income added together,income,train
+sum of incoming amounts,income,train
+what did I get paid in total,income,train
+monthly income figure,income,train
+how much cash came into the account,income,train
+show receipts total,income,train
+aggregate of money received,income,train
+earnings so far this year,income,train
+my recorded salary and other income total,income,train
+total inflows in rupees,income,train
+income totl plz,income,train
+how much did i make overall,income,train
+sum my credits this week,income,train
+how much money came in,income,train
+net inflow less outflow,cash_flow,train
+how much is left after expenses,cash_flow,train
+show whether my income covers costs,cash_flow,train
+balance of recorded earnings minus spending,cash_flow,train
+what is the net of all transactions,cash_flow,train
+calculate monthly deficit,cash_flow,train
+how large is my cash surplus,cash_flow,train
+income after deducting outgoings,cash_flow,train
+net result of money received and spent,cash_flow,train
+am I cash flow positive,cash_flow,train
+show cashflow for the month,cash_flow,train
+what is my cash deficit,cash_flow,train
+receipts minus payments,cash_flow,train
+cash in less cash out,cash_flow,train
+difference in total credits and debits,cash_flow,train
+did I spend more than I earned,cash_flow,train
+net monthly cash movement,cash_flow,train
+cash flo summary pls,cash_flow,train
+outgoings subtracted from earnings,cash_flow,train
+monthly surplus amount,cash_flow,train
+savings as share of earnings,savings,train
+what percent of my pay is saved,savings,train
+how much money have i put away,savings,train
+calculate the amount I saved this period,savings,train
+savings percentage this month,savings,train
+how much am I saving each month,savings,train
+portion of income that goes into savings,savings,train
+what percentage of earnings do I keep,savings,train
+tell me the amount saved,savings,train
+my current saving ratio,savings,train
+saving rate as a percent,savings,train
+what percentage did I manage to save,savings,train
+how big are my savings this month,savings,train
+what part of income stays unspent,savings,train
+savings percent plz,savings,train
+monthly saving amount,savings,train
+show the money left for savings,savings,train
+how much of my salary do I save,savings,train
+measure my savings progress so far,savings,train
+report the saving percentage,savings,train
+expense breakdown across all categories,categories,train
+where is most of my spending concentrated,categories,train
+show spending grouped by classification,categories,train
+split all costs by category,categories,train
+category ranking of expenses,categories,train
+which type of expense is highest,categories,train
+display expenditure distribution,categories,train
+what are my top spending groups,categories,train
+pie breakdown of spending types,categories,train
+organise purchases by their categories,categories,train
+how is my spending divided,categories,train
+show spending by expense type,categories,train
+list category totals,categories,train
+sort all expense groups by amount,categories,train
+which category takes the biggest share,categories,train
+expense mix by type,categories,train
+show categorywise costs,categories,train
+spending breakdown pls,categories,train
+what categories are costing me most,categories,train
+give category summary,categories,train
+find my biggest single payment,top_expenses,train
+show the most costly transactions,top_expenses,train
+sort debits by amount descending,top_expenses,train
+top ten individual purchases,top_expenses,train
+which payment was the most expensive,top_expenses,train
+list highest value expenses,top_expenses,train
+largest single outgoings,top_expenses,train
+identify unusually large purchases,top_expenses,train
+show large expense entries,top_expenses,train
+top five payments by value,top_expenses,train
+find the biggest amount I paid in one transaction,top_expenses,train
+which individual expense was highest,top_expenses,train
+biggest debit recorded,top_expenses,train
+show my costliest transactions,top_expenses,train
+rank individual payments by cost,top_expenses,train
+large purchases in the ledger,top_expenses,train
+most expensive single expense,top_expenses,train
+find largest txn amounts,top_expenses,train
+show expensive items I bought,top_expenses,train
+list high value debits,top_expenses,train
+check spending against my set limit,budgets,train
+how much of my budget is left,budgets,train
+did I cross my budget this month,budgets,train
+report remaining budget amount,budgets,train
+am I within my planned spending,budgets,train
+show exceeded budgets,budgets,train
+budget limit check,budgets,train
+have I used up my allowance,budgets,train
+list budget utilisation by category,budgets,train
+what is my budget balance,budgets,train
+how far over budget am I,budgets,train
+check for budget breaches,budgets,train
+any budgets close to their limits,budgets,train
+am i overspending my budget,budgets,train
+what remains of my allocated budget,budgets,train
+budget usage percentage,budgets,train
+how much more can I spend under the budget,budgets,train
+budjet status pls,budgets,train
+report budget versus actual,budgets,train
+show my spending cap status,budgets,train
+how does this month compare with last month,comparison,train
+compare current monthly expense total to prior month,comparison,train
+month on month expense growth,comparison,train
+did my spending decrease from last month,comparison,train
+show the difference between months,comparison,train
+are my current expenses greater than the previous month,comparison,train
+how much did expenses change since last month,comparison,train
+compare outgoings between consecutive months,comparison,train
+current month versus earlier month expenditure,comparison,train
+did costs go up compared with the previous month,comparison,train
+last month vs this month expenses,comparison,train
+calculate monthly spending growth,comparison,train
+have I spent less than in the prior month,comparison,train
+what changed in spending month to month,comparison,train
+show a comparison of the last two months,comparison,train
+compare this months and last months costs,comparison,train
+spending increase over previous month,comparison,train
+month over month expense variance,comparison,train
+compare monthly expense totals,comparison,train
+is spending higher this month than before,comparison,train
+show all regular recurring charges,subscriptions,train
+list services I pay monthly,subscriptions,train
+which payments are automatic renewals,subscriptions,train
+find my repeated subscriptions,subscriptions,train
+do I have recurring bills,subscriptions,train
+show monthly memberships,subscriptions,train
+detect charges that repeat each month,subscriptions,train
+which merchants charge regularly,subscriptions,train
+what subscriptions am I paying for,subscriptions,train
+list repeat debits,subscriptions,train
+find payments on a recurring schedule,subscriptions,train
+show ongoing subscriptions,subscriptions,train
+identify recurring commitments,subscriptions,train
+how much do I pay for subscriptions,subscriptions,train
+any automatic recurring debits,subscriptions,train
+show periodic charges,subscriptions,train
+list my regular monthly bills,subscriptions,train
+recurrng payments pls,subscriptions,train
+what services keep charging me,subscriptions,train
+identify recurring merchants,subscriptions,train
+estimate how much I might spend next month,forecast,train
+predict my future expenses,forecast,train
+what are expected costs for the coming month,forecast,train
+forecast outgoing payments next month,forecast,train
+next month estimated spending amount,forecast,train
+project total expenditure for next month,forecast,train
+what is the predicted expense total,forecast,train
+future monthly expense projection,forecast,train
+how much will I likely spend soon,forecast,train
+forecast based on previous monthly expenses,forecast,train
+predict upcoming monthly outgoings,forecast,train
+what does the spending forecast say,forecast,train
+estimate next periods expenditure,forecast,train
+how much might I spend next month,forecast,train
+give a forward estimate of expenses,forecast,train
+projection for the following month,forecast,train
+expected future debits,forecast,train
+forecst my expenses pls,forecast,train
+estimate spending in the next three months,forecast,train
+predicted costs ahead,forecast,train
+give me ideas for reducing my bills,recommendations,train
+how could I cut back on expenses,recommendations,train
+what should I change to save more,recommendations,train
+tips for spending less each month,recommendations,train
+suggest better spending habits,recommendations,train
+show ways to lower my costs,recommendations,train
+help me reduce unnecessary purchases,recommendations,train
+what can I do to improve my savings,recommendations,train
+advise me on reducing outgoings,recommendations,train
+find places to cut my expenditure,recommendations,train
+suggest ways to avoid overspending,recommendations,train
+how do I manage my money better,recommendations,train
+what expenses can I trim,recommendations,train
+give me cost saving suggestions,recommendations,train
+recommend ways to keep more of my income,recommendations,train
+help me control my spending,recommendations,train
+suggest changes to improve financial habits,recommendations,train
+how can i save more money,recommendations,train
+tips to reduce my monthly expenses,recommendations,train
+how to spend more efficiently,recommendations,train
+amount spent on groceries this month,category,train
+how much did I pay for medical bills,category,train
+show food and dining expenses,category,train
+my total electricity spending,category,train
+calculate fuel and transport expenditure,category,train
+how much have I spent on rent,category,train
+shopping expenses last month,category,train
+total healthcare costs,category,train
+show money spent on education,category,train
+how much did I spend on movies,category,train
+expenditure on utility bills,category,train
+amount spent eating out,category,train
+what did I spend on personal gifts,category,train
+grocery spending for this period,category,train
+total money spent on transportation,category,train
+how much went on clothes,category,train
+show dining costs this month,category,train
+grocry expenses pls,category,train
+how much do I spend on loans,category,train
+total spent on housing and rent,category,train
+what if I increase my income by 10 percent,simulation,train
+model a cut in shopping costs,simulation,train
+simulate an extra rent payment,simulation,train
+what if I purchase a phone for 15000,simulation,train
+calculate effect of a salary reduction,simulation,train
+if I cut spending on food by 30% what happens,simulation,train
+simulate raising my monthly expenses,simulation,train
+suppose my income increases next month,simulation,train
+run a what if scenario for an emergency expense,simulation,train
+what if I add 500 rupees to monthly expenses,simulation,train
+project the effect of reducing groceries,simulation,train
+simulate a one time purchase,simulation,train
+how would a new recurring expense affect savings,simulation,train
+model a decrease in monthly earnings,simulation,train
+simulate a 25 percent cut to entertainment spending,simulation,train
+what if I reduce my rent by 10%,simulation,train
+how does a pay rise change my cash flow,simulation,train
+what if I spend extra money next month,simulation,train
+simulate a change in category spending,simulation,train
+test the effect of a large purchase,simulation,train
+open my camera,unsupported,train
+tell me the latest news,unsupported,train
+send a text message,unsupported,train
+execute a bank transfer,unsupported,train
+what is the exchange rate today,unsupported,train
+recommend a stock to buy,unsupported,train
+give me my credit report,unsupported,train
+what is the balance in my savings account,unsupported,train
+reset my password for me,unsupported,train
+book a hotel room,unsupported,train
+how do I cook rice,unsupported,train
+show tomorrow weather,unsupported,train
+make a payment to my landlord,unsupported,train
+delete my account,unsupported,train
+write a python program,unsupported,train
+file my tax return,unsupported,train
+check my actual bank balance,unsupported,train
+pay my credit card bill now,unsupported,train
+give a guaranteed investment return,unsupported,train
+who won the football game,unsupported,train

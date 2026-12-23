@@ -162,6 +162,32 @@ def _recurring(rows, end):
     return sorted(result, key=lambda r: (-r['typical_amount'], r['merchant'].casefold(), r['category']))
 
 
+def get_monthly_timeline(db: Session, user_id: int, start_date, end_date):
+    """Only the timeline needed by the twin, with identical accounting logic."""
+    start, end, days = resolve_period(start_date, end_date)
+    rows = (db.query(Transaction.date, Transaction.amount, Transaction.category,
+                     Transaction.transaction_type)
+            .filter(Transaction.user_id == user_id, Transaction.date >= start,
+                    Transaction.date <= end).all())
+    return _timeline(rows, start, days, 'month')
+
+
+def get_twin_current_context(db: Session, user_id: int, start_date, end_date):
+    """Current summary and recurrence evidence, without building unused charts."""
+    start, end, _ = resolve_period(start_date, end_date)
+    lookback = end - timedelta(days=179)
+    rows = (db.query(Transaction.id, Transaction.date, Transaction.amount,
+                     Transaction.category, Transaction.transaction_type,
+                     Transaction.payee, Transaction.description)
+            .filter(Transaction.user_id == user_id,
+                    Transaction.date >= min(start, lookback), Transaction.date <= end)
+            .order_by(Transaction.date, Transaction.id).all())
+    recurring = _recurring([r for r in rows if r.date >= lookback], end)
+    return {'summary': _numbers(_totals([r for r in rows if r.date >= start])),
+            'recurring_expenses': recurring,
+            'possible_subscriptions': [r for r in recurring if r['possible_subscription']]}
+
+
 def get_advanced_analytics(db: Session, user_id: int, start_date=None, end_date=None,
                            granularity='month', limit=10, *, today=None):
     if granularity not in GRAINS:

@@ -4,7 +4,6 @@ from decimal import Decimal
 from datetime import date, timedelta
 from app.services.financial_assistant_service import answer_question, identify_intent, money
 from app.services.analytics_service import get_advanced_analytics
-from app.services.expense_prediction_service import shift_month
 from app.services.digital_twin_service import simulate
 from app.schemas.digital_twin import SimulationRequest
 from app.schemas.budget import BUDGET_CATEGORIES, OVERALL

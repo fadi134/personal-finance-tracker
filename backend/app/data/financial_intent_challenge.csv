@@ -1,0 +1,113 @@
+text,intent
+What was the grand total I paid out?,spending
+Add up every debit for the month,spending
+How big were my total outlays?,spending
+Show me the rupees that left my account,spending
+What have all my payments cost me?,spending
+My expense tally for this period,spending
+How much did I end up paying overall?,spending
+Total of all money spent,spending
+Add together all credits I received,income
+What was my take home earnings total?,income
+How much did people pay me in total?,income
+Give the sum of money deposited as income,income
+How many rupees did I bring in?,income
+My incoming receipts for the period,income
+Total money earned to date,income
+Show the earnings tally,income
+What is left after paying all expenses?,cash_flow
+Is the difference between money in and money out positive?,cash_flow
+Show the gap between credits and debits,cash_flow
+How much more came in than went out?,cash_flow
+Net surplus or deficit for this period,cash_flow
+Deduct every outlay from receipts,cash_flow
+Did my inflows cover my outgoings?,cash_flow
+Give me the inflow minus outflow figure,cash_flow
+What share of my pay did I manage to keep?,savings
+How much of each hundred rupees earned was saved?,savings
+Report the proportion of my earnings retained,savings
+Calculate the fraction I put aside,savings
+How many rupees have I managed to save?,savings
+What is my saving rate for the period?,savings
+Did I retain a large share of my income?,savings
+Money retained as a percent of earnings,savings
+Which groups account for most of my outlays?,categories
+Split my purchases into their types,categories
+Show the distribution across expense classifications,categories
+Give me a category level view of all spending,categories
+Which kinds of purchases dominate my ledger?,categories
+Rank the classes of my outgoing money,categories
+What are the main buckets of expenditure?,categories
+Display the mix of spending groups,categories
+Which single debit was the costliest?,top_expenses
+Find the five priciest things I paid for,top_expenses
+Show the payments with the highest amounts,top_expenses
+Sort individual purchases from most costly downward,top_expenses
+Which entries in my ledger had huge outlays?,top_expenses
+Give me the biggest debit line items,top_expenses
+What are the most expensive individual purchases?,top_expenses
+Highlight the largest single transactions,top_expenses
+How close am I to the spending cap?,budgets
+Is there room left in my monthly allowance?,budgets
+Did I breach any of the limits I set?,budgets
+Show the amount available under each budget,budgets
+Are my expense caps already used up?,budgets
+Which planned spending limits are exhausted?,budgets
+Have I stayed within my allocated amounts?,budgets
+Check actual outlays against budget ceilings,budgets
+Was this period more expensive than the previous month?,comparison
+How different are my debits from a month ago?,comparison
+Compare the two latest months of expenditure,comparison
+Is my monthly outlay climbing relative to the prior month?,comparison
+How much less did I spend this month than the preceding one?,comparison
+Did total spending fall month on month?,comparison
+Measure the change in costs since the prior month,comparison
+Are this month’s purchases costing me more than last month’s?,comparison
+Which debits keep appearing on a regular schedule?,subscriptions
+Find the charges that renew automatically,subscriptions
+Do I have any standing monthly payments?,subscriptions
+Show the bills that turn up again and again,subscriptions
+Identify my repeat merchant charges,subscriptions
+Which services bill me periodically?,subscriptions
+Find regular membership renewals,subscriptions
+Are there payments that come back every billing cycle?,subscriptions
+How much money is likely to go out in the coming month?,forecast
+Give me an estimate of forthcoming outlays,forecast
+What could my next month’s costs look like?,forecast
+Anticipated total debits for the next period,forecast
+How expensive might the following month be?,forecast
+Predict my future expenditure based on history,forecast
+What should I expect to pay next month?,forecast
+Projection of outgoing money for the coming period,forecast
+Where could I trim my everyday costs?,recommendations
+What changes would help me keep more money?,recommendations
+Give me practical ideas to curb outlays,recommendations
+How can I avoid wasting my earnings?,recommendations
+Help identify spending I could scale back,recommendations
+Any advice for bringing my bills down?,recommendations
+What habits would improve my cash surplus?,recommendations
+Suggest steps to make my spending more efficient,recommendations
+How much did healthcare cost me?,category
+Total paid towards electricity and utilities,category
+Give me the amount I spent on dining out,category
+What were my transport costs for the period?,category
+How much have I paid in school fees?,category
+Show my expenditure on clothes and shopping,category
+What did I pay towards housing?,category
+How much went to entertainment alone?,category
+If my pay fell by a quarter how would cash flow change?,simulation
+Model the effect of a new monthly bill of 700 rupees,simulation
+"Suppose I spend 18000 on a tablet, show the impact",simulation
+Calculate the impact of cutting rent by 5 percent,simulation
+How would my surplus change if earnings went up?,simulation
+Run a hypothetical with a 15% grocery reduction,simulation
+Imagine adding a recurring 250 rupee charge,simulation
+Project cash flow assuming a one off purchase of 6000,simulation
+Translate this letter into Hindi,unsupported
+Book a train ticket for me,unsupported
+Change my account password,unsupported
+What is the score in the cricket match?,unsupported
+Show the live price of Bitcoin,unsupported
+Pay my electricity bill right now,unsupported
+What is the interest rate offered by my bank?,unsupported
+Move all my savings to a new account,unsupported

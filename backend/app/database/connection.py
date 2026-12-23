@@ -10,6 +10,7 @@ DATABASE_URL = f"sqlite:///{(BASE_DIR / 'finance.db').as_posix()}"
 engine = create_engine(
     DATABASE_URL,
     connect_args={"check_same_thread": False},
+    hide_parameters=True,
 )
 
 

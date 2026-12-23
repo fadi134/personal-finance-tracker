@@ -121,7 +121,7 @@ def test_recurring_and_forecast(ledger):
 
 
 def test_authenticated_routes(ledger, monkeypatch):
-    pytest.importorskip('jose')
+    pytest.importorskip('jwt')
     pytest.importorskip('httpx')
     monkeypatch.setenv('SECRET_KEY','assistant-test-only')
     from fastapi import FastAPI

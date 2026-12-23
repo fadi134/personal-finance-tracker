@@ -1,4 +1,3 @@
-from decimal import Decimal
 
 from sqlalchemy import or_
 from sqlalchemy.orm import Session

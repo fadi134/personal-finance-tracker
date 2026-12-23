@@ -1,0 +1,171 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "date": "2026-12-23",
+  "repeats": 5,
+  "api_included": false,
+  "cases": [
+    {
+      "user_transactions": 1000,
+      "other_user_transactions": 100,
+      "service": {
+        "summary": {
+          "samples": 5,
+          "median_ms": 1.814,
+          "p95_ms": 1.979,
+          "max_ms": 1.979,
+          "python_peak_kib": 27.5,
+          "json_bytes": 144
+        },
+        "analytics": {
+          "samples": 5,
+          "median_ms": 23.532,
+          "p95_ms": 25.545,
+          "max_ms": 25.545,
+          "python_peak_kib": 1899.3,
+          "json_bytes": 18317
+        },
+        "forecast": {
+          "samples": 5,
+          "median_ms": 7.264,
+          "p95_ms": 8.056,
+          "max_ms": 8.056,
+          "python_peak_kib": 411.3,
+          "json_bytes": 2768
+        },
+        "twin": {
+          "samples": 5,
+          "median_ms": 19.213,
+          "p95_ms": 19.943,
+          "max_ms": 19.943,
+          "python_peak_kib": 554.0,
+          "json_bytes": 4841
+        },
+        "simulation": {
+          "samples": 5,
+          "median_ms": 18.411,
+          "p95_ms": 20.213,
+          "max_ms": 20.213,
+          "python_peak_kib": 553.8,
+          "json_bytes": 3393
+        },
+        "nlp": {
+          "samples": 5,
+          "median_ms": 29.71,
+          "p95_ms": 71.486,
+          "max_ms": 71.486,
+          "python_peak_kib": 1757.8,
+          "json_bytes": 1039
+        }
+      }
+    },
+    {
+      "user_transactions": 10000,
+      "other_user_transactions": 1000,
+      "service": {
+        "summary": {
+          "samples": 5,
+          "median_ms": 5.458,
+          "p95_ms": 5.771,
+          "max_ms": 5.771,
+          "python_peak_kib": 27.5,
+          "json_bytes": 148
+        },
+        "analytics": {
+          "samples": 5,
+          "median_ms": 229.688,
+          "p95_ms": 232.502,
+          "max_ms": 232.502,
+          "python_peak_kib": 20229.5,
+          "json_bytes": 18408
+        },
+        "forecast": {
+          "samples": 5,
+          "median_ms": 46.655,
+          "p95_ms": 106.806,
+          "max_ms": 106.806,
+          "python_peak_kib": 5254.2,
+          "json_bytes": 2784
+        },
+        "twin": {
+          "samples": 5,
+          "median_ms": 179.721,
+          "p95_ms": 185.685,
+          "max_ms": 185.685,
+          "python_peak_kib": 7352.2,
+          "json_bytes": 4882
+        },
+        "simulation": {
+          "samples": 5,
+          "median_ms": 147.263,
+          "p95_ms": 188.618,
+          "max_ms": 188.618,
+          "python_peak_kib": 7164.1,
+          "json_bytes": 3431
+        },
+        "nlp": {
+          "samples": 5,
+          "median_ms": 304.189,
+          "p95_ms": 309.536,
+          "max_ms": 309.536,
+          "python_peak_kib": 20230.7,
+          "json_bytes": 1040
+        }
+      }
+    },
+    {
+      "user_transactions": 50000,
+      "other_user_transactions": 5000,
+      "service": {
+        "summary": {
+          "samples": 5,
+          "median_ms": 31.775,
+          "p95_ms": 48.5,
+          "max_ms": 48.5,
+          "python_peak_kib": 27.3,
+          "json_bytes": 150
+        },
+        "analytics": {
+          "samples": 5,
+          "median_ms": 1176.568,
+          "p95_ms": 1190.877,
+          "max_ms": 1190.877,
+          "python_peak_kib": 103387.4,
+          "json_bytes": 18470
+        },
+        "forecast": {
+          "samples": 5,
+          "median_ms": 274.762,
+          "p95_ms": 310.599,
+          "max_ms": 310.599,
+          "python_peak_kib": 26820.2,
+          "json_bytes": 2796
+        },
+        "twin": {
+          "samples": 5,
+          "median_ms": 839.564,
+          "p95_ms": 884.507,
+          "max_ms": 884.507,
+          "python_peak_kib": 36771.0,
+          "json_bytes": 4917
+        },
+        "simulation": {
+          "samples": 5,
+          "median_ms": 844.071,
+          "p95_ms": 864.078,
+          "max_ms": 864.078,
+          "python_peak_kib": 36767.0,
+          "json_bytes": 3487
+        },
+        "nlp": {
+          "samples": 5,
+          "median_ms": 2001.366,
+          "p95_ms": 2108.872,
+          "max_ms": 2108.872,
+          "python_peak_kib": 103390.4,
+          "json_bytes": 1040
+        }
+      }
+    }
+  ]
+}

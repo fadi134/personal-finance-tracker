@@ -193,7 +193,7 @@ def test_invalid_horizon(ledger, months):
 
 
 def test_authenticated_route(ledger, monkeypatch):
-    pytest.importorskip('jose')
+    pytest.importorskip('jwt')
     pytest.importorskip('httpx')
     monkeypatch.setenv('SECRET_KEY', 'prediction-test-only')
     from fastapi import FastAPI

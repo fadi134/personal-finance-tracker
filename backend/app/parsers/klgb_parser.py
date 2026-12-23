@@ -38,14 +38,9 @@ def parse_klgb_statement(text):
 
         else:
             i += 1
-    print("Transactions parsed:", len(transactions))
     return transactions
 
 def parse_block(block):
-    print("BLOCK:")
-    for line in block:
-       print(line)
-    print("----------------")
 
     try:
 
@@ -92,7 +87,5 @@ def parse_block(block):
             source="PDF",
         )
 
-    except Exception as e:
-        import traceback
-        traceback.print_exc()
+    except Exception:
         return None

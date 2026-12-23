@@ -1,155 +1,207 @@
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import timedelta
 from decimal import Decimal
 
 from sqlalchemy import func, or_
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.models.transaction import Transaction
+from app.utils.money_validation import InvalidStatementMoney, validate_statement_money
 from app.services.categorization_service import Categorizer
-from app.services.manual_match_logic import WINDOW_DAYS, find_manual_match, merge_into_manual
+from app.services.manual_match_logic import WINDOW_DAYS, ManualMatchIndex, merge_into_manual
 from app.services.memory_logic import set_system_answer
 from app.utils.logger import logger
 
 
 def _key(row):
-    return (row.date, row.amount, row.transaction_type, row.description, row.balance)
+    # The display description is capped at 255 characters. Keep the full raw
+    # text in the identity when that cap could hide a distinct transaction.
+    description = row.description[:255]
+    raw = row.raw_description or row.description
+    long_text = raw if len(description) == 255 and len(raw) > 255 else None
+    return (row.date, row.amount, row.transaction_type, description, long_text)
 
 
-def _count_in_database(db: Session, user_id: int, key) -> int:
-    date_, amount, transaction_type, description, balance = key
-    query = db.query(Transaction.id).filter(
+def _duplicate_indexes(db: Session, user_id: int, rows, refs):
+    """Allocate each existing row to at most one incoming unreferenced row.
+
+    Preserve exact-balance matching and the existing no-balance wildcard, but
+    match specific balances before wildcard rows so the same existing payment
+    cannot suppress two distinct purchases in one statement.
+    """
+    incoming = [(i, row) for i, row in enumerate(rows) if not row.external_ref]
+    if not incoming:
+        return set()
+    keys = {_key(row) for _, row in incoming}
+    existing = db.query(Transaction.date, Transaction.amount,
+        Transaction.transaction_type, Transaction.description,
+        Transaction.raw_description, Transaction.balance, Transaction.external_ref).filter(
         Transaction.user_id == user_id,
-        Transaction.date == date_,
-        Transaction.amount == amount,
-        Transaction.transaction_type == transaction_type,
-        Transaction.description == description,
-    )
-    if balance is not None:
-        query = query.filter(Transaction.balance == balance)
-    return query.count()
+        Transaction.date >= min(row.date for _, row in incoming),
+        Transaction.date <= max(row.date for _, row in incoming),
+    ).all()
+    available = defaultdict(Counter)
+    for row in existing:
+        key = _key(row)
+        # References already matched separately cannot cover a second row.
+        if key in keys and row.external_ref not in refs:
+            available[key][row.balance] += 1
+    matched = set()
+    for index, row in sorted(incoming, key=lambda item: item[1].balance is None):
+        counts = available[_key(row)]
+        if row.balance is None:
+            # Prefer an existing balance-less row when possible.
+            balance = next((b for b, n in counts.items() if n > 0), None)
+            if counts[None] > 0:
+                balance = None
+        else:
+            balance = row.balance
+        if counts[balance] > 0:
+            counts[balance] -= 1
+            matched.add(index)
+    return matched
+
+
+def validate_parsed_money(rows):
+    """Validate before deduplication or any writes; never silently round input."""
+    for index, row in enumerate(rows, 1):
+        try:
+            validate_statement_money(row.amount, max_digits=12, positive=True)
+            if row.balance is not None:
+                validate_statement_money(row.balance, max_digits=14)
+        except InvalidStatementMoney as exc:
+            raise InvalidStatementMoney(f"Parsed transaction {index}: {exc}") from exc
+
+
+class ImportBusyError(RuntimeError):
+    """The database is busy; no part of this import was committed."""
+
+
+def _reserve_sqlite_writer(db: Session):
+    connection = db.connection()
+    if connection.dialect.name != 'sqlite':
+        return
+    # Reserve the single writer before dedup reads, even in SQLite legacy mode.
+    # An already active transaction acquires a write lock via a zero-row update;
+    # a stale snapshot fails rather than risking stale duplicate decisions.
+    if connection.connection.driver_connection.in_transaction:
+        connection.exec_driver_sql('UPDATE transactions SET id = id WHERE 1 = 0')
+    else:
+        connection.exec_driver_sql('BEGIN IMMEDIATE')
 
 
 def save_parsed_rows(db: Session, rows, user_id: int, source: str) -> dict:
-    """Saves parsed rows (PDF or CSV) in ONE transaction: all rows are saved, or none."""
+    """Atomic import. SQLite writers are serialized across threads/processes."""
+    rows = list(rows)
+    validate_parsed_money(rows)
+    try:
+        _reserve_sqlite_writer(db)
+        result = _save_locked(db, rows, user_id, source)
+        db.commit()
+        return result
+    except Exception as exc:
+        db.rollback()
+        logger.error("Import failed; nothing was saved (%s)", type(exc).__name__)
+        if isinstance(exc, OperationalError) and db.get_bind().dialect.name == 'sqlite':
+            code = getattr(exc.orig, 'sqlite_errorcode', None)
+            if isinstance(code, int) and (code & 255) in (5, 6):
+                raise ImportBusyError('Database is busy. Retry the import.') from exc
+        raise
 
-    # Rows with a reference number (UPI): the number is unique, so it decides duplicates.
-    refs = [r.external_ref for r in rows if r.external_ref]
+
+def _save_locked(db: Session, rows, user_id: int, source: str) -> dict:
+    refs = {r.external_ref for r in rows if r.external_ref}
     known_refs = set()
     if refs:
-        known_refs = {
-            ref
-            for (ref,) in db.query(Transaction.external_ref)
-            .filter(Transaction.user_id == user_id, Transaction.external_ref.in_(refs))
-            .all()
-        }
+        # Chunk reference lookups for compatibility with SQLite parameter limits.
+        ordered_refs = sorted(refs)
+        for start in range(0, len(ordered_refs), 500):
+            known_refs.update(ref for (ref,) in db.query(Transaction.external_ref)
+                .filter(Transaction.user_id == user_id,
+                        Transaction.external_ref.in_(ordered_refs[start:start + 500])).all())
 
-    # Rows without one: two identical rows in a file are two real purchases (two 50 rupee
-    # teas on one day). Import only as many copies as the database does not already have.
-    in_file = Counter(_key(r) for r in rows if not r.external_ref)
-    still_to_import = {
-        key: max(0, count - _count_in_database(db, user_id, key)) for key, count in in_file.items()
-    }
+    duplicate_indexes = _duplicate_indexes(db, user_id, rows, known_refs)
 
-    categorizer = Categorizer.for_user(db, user_id)   # built once for the whole file
-
-    # Transactions you typed in by hand around the dates of this file: a statement row that is
-    # the same payment is merged into them instead of being added a second time.
-    manual_rows = []
-    if rows:
-        margin = timedelta(days=WINDOW_DAYS)
-        manual_rows = (
-            db.query(Transaction)
-            .filter(
-                Transaction.user_id == user_id,
-                Transaction.external_ref.is_(None),
-                or_(Transaction.source.is_(None), func.lower(Transaction.source) == "manual"),
-                Transaction.date >= min(r.date for r in rows) - margin,
-                Transaction.date <= max(r.date for r in rows) + margin,
-            )
-            .all()
-        )
-    used_manual = set()
-
-    imported = 0
+    # Resolve duplicates before building the merchant index or loading manual rows.
+    pending = []
     duplicates = 0
-    merged = 0
-    needs_review = 0
-
-    try:
-        for row in rows:
-            if row.external_ref:
-                if row.external_ref in known_refs:
-                    duplicates += 1
-                    continue
-                known_refs.add(row.external_ref)
-            else:
-                key = _key(row)
-                if still_to_import[key] <= 0:
-                    duplicates += 1
-                    continue
-                still_to_import[key] -= 1
-
-            # always ask the categorizer, and keep its answer: it is what we measure accuracy on
-            prediction = categorizer.categorize(row.description, row.payee_key, row.transaction_type)
-
-            match = find_manual_match(row, manual_rows, used_manual)
-            if match:
-                used_manual.add(match.id)
-                if merge_into_manual(match, row, source):        # its category was only a guess
-                    if row.category:
-                        match.category, match.category_source = row.category, "user"
-                        match.confidence = Decimal("1.000")
-                        match.category_reason = "the imported file gave this category"
-                    else:
-                        set_system_answer(match, prediction.category, prediction.source,
-                                          prediction.confidence, prediction.reason)
-                        if prediction.needs_review:
-                            needs_review += 1
-                merged += 1
+    for index, row in enumerate(rows):
+        if row.external_ref:
+            if row.external_ref in known_refs:
+                duplicates += 1
                 continue
+            known_refs.add(row.external_ref)
+        elif index in duplicate_indexes:
+            duplicates += 1
+            continue
+        pending.append(row)
+    if not pending:
+        return {"imported": 0, "duplicates": duplicates, "merged_with_manual": 0, "needs_review": 0}
 
-            if row.category:                      # the file itself gave the category
-                category, category_source, confidence = row.category, "user", 1.0
-                reason = "the imported file gave this category"
-            else:
-                category, category_source, confidence = (
-                    prediction.category, prediction.source, prediction.confidence
-                )
-                reason = prediction.reason
-                if prediction.needs_review:
-                    needs_review += 1
+    categorizer = Categorizer.for_user(db, user_id)
+    margin = timedelta(days=WINDOW_DAYS)
+    manual_index = ManualMatchIndex(db.query(Transaction).filter(
+        Transaction.user_id == user_id,
+        Transaction.external_ref.is_(None),
+        or_(Transaction.source.is_(None), func.lower(Transaction.source) == "manual"),
+        Transaction.date >= min(r.date for r in pending) - margin,
+        Transaction.date <= max(r.date for r in pending) + margin,
+    ).all())
+    imported = merged = needs_review = 0
+    for row in pending:
+        # always ask the categorizer, and keep its answer: it is what we measure accuracy on
+        prediction = categorizer.categorize(row.description, row.payee_key, row.transaction_type)
 
-            db.add(
-                Transaction(
-                    user_id=user_id,
-                    date=row.date,
-                    description=row.description[:255],
-                    raw_description=row.raw_description,
-                    payee=row.payee,
-                    amount=row.amount,
-                    transaction_type=row.transaction_type,
-                    balance=row.balance,
-                    category=category,
-                    category_source=category_source,
-                    category_reason=reason,
-                    confidence=Decimal(str(round(confidence, 3))),
-                    predicted_category=prediction.category,
-                    predicted_source=prediction.source,
-                    predicted_confidence=Decimal(str(round(prediction.confidence, 3))),
-                    source=source,
-                    external_ref=row.external_ref,
-                    notes=row.notes,
-                )
+        match = manual_index.take(row)
+        if match:
+            if merge_into_manual(match, row, source):        # its category was only a guess
+                if row.category:
+                    match.category, match.category_source = row.category, "user"
+                    match.confidence = Decimal("1.000")
+                    match.category_reason = "the imported file gave this category"
+                else:
+                    set_system_answer(match, prediction.category, prediction.source,
+                                      prediction.confidence, prediction.reason)
+                    if prediction.needs_review:
+                        needs_review += 1
+            merged += 1
+            continue
+
+        if row.category:                      # the file itself gave the category
+            category, category_source, confidence = row.category, "user", 1.0
+            reason = "the imported file gave this category"
+        else:
+            category, category_source, confidence = (
+                prediction.category, prediction.source, prediction.confidence
             )
-            imported += 1
+            reason = prediction.reason
+            if prediction.needs_review:
+                needs_review += 1
 
-        db.commit()
-
-    except Exception:
-        db.rollback()
-        logger.exception("Import failed; nothing was saved")
-        raise
+        db.add(
+            Transaction(
+                user_id=user_id,
+                date=row.date,
+                description=row.description[:255],
+                raw_description=row.raw_description,
+                payee=row.payee,
+                amount=row.amount,
+                transaction_type=row.transaction_type,
+                balance=row.balance,
+                category=category,
+                category_source=category_source,
+                category_reason=reason,
+                confidence=Decimal(str(round(confidence, 3))),
+                predicted_category=prediction.category,
+                predicted_source=prediction.source,
+                predicted_confidence=Decimal(str(round(prediction.confidence, 3))),
+                source=source,
+                external_ref=row.external_ref,
+                notes=row.notes,
+            )
+        )
+        imported += 1
 
     return {"imported": imported, "duplicates": duplicates, "merged_with_manual": merged,
             "needs_review": needs_review}

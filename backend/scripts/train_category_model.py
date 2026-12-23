@@ -48,7 +48,7 @@ def training_status(rows):
 def train(rows, owner=None):
     from sklearn.feature_extraction import DictVectorizer
     from sklearn.feature_extraction.text import TfidfTransformer
-    from sklearn.linear_model import LogisticRegression
+    from app.utils.ml_compat import make_logistic_regression
 
     grouped = distinct_rows(rows)
     model = {'version': VERSION, 'owner': owner, 'directions': {}, 'training': {}}
@@ -63,7 +63,7 @@ def train(rows, owner=None):
         vec = DictVectorizer()
         tfidf = TfidfTransformer(sublinear_tf=True)
         x = tfidf.fit_transform(vec.fit_transform([features(t) for t,_ in unique]))
-        clf = LogisticRegression(C=5.0, max_iter=1000, class_weight='balanced')
+        clf = make_logistic_regression(C=5.0, max_iter=1000, class_weight='balanced')
         clf.fit(x, [label for _,label in unique])
         model['directions'][direction] = {
             'labels': list(clf.classes_), 'vocab': vec.vocabulary_, 'idf': tfidf.idf_.tolist(),

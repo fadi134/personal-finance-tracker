@@ -131,7 +131,7 @@ def test_filters_pagination_and_ownership(ledger):
 
 
 def test_http_lifecycle_with_real_jwt(ledger, monkeypatch):
-    pytest.importorskip('jose')
+    pytest.importorskip('jwt')
     pytest.importorskip('httpx')
     monkeypatch.setenv('SECRET_KEY', 'verification-only-not-a-production-secret')
     from fastapi import FastAPI

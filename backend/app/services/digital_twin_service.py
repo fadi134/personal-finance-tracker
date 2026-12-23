@@ -1,7 +1,6 @@
 """On-demand cash-flow twin. Uses recorded data, never writes to the ledger."""
 from datetime import date, timedelta
-from decimal import Decimal
-from app.services.analytics_service import get_advanced_analytics
+from app.services.analytics_service import get_monthly_timeline, get_twin_current_context
 from app.services.dashboard_logic import ZERO, to_cents
 from app.services.expense_prediction_service import get_expense_prediction, shift_month
 from app.schemas.digital_twin import SimulationRequest
@@ -20,15 +19,14 @@ def _average(values):
 def profile(db, user_id, *, today=None):
     now = today or date.today()
     month = now.replace(day=1)
-    current = get_advanced_analytics(db, user_id, month, now, 'month', 5)
+    current = get_twin_current_context(db, user_id, month, now)
     forecast = get_expense_prediction(db, user_id, 1, today=now)
     history = forecast['history']
     # Only use the same consecutive months retained by the expense model.
     monthly = []
     if history:
         first = date.fromisoformat(history[0]['month'] + '-01')
-        historical = get_advanced_analytics(db, user_id, first, month-timedelta(days=1), 'month', 5)
-        monthly = historical['timeline']
+        monthly = get_monthly_timeline(db, user_id, first, month-timedelta(days=1))
     incomes = [to_cents(r['total_income']) for r in monthly]
     expenses = [to_cents(r['total_expense']) for r in monthly]
     income = _average(incomes) if len(incomes) >= 3 and any(v > 0 for v in incomes) else None

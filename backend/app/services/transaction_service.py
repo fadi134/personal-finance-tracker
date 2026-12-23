@@ -73,7 +73,7 @@ def create_transaction(
     db.add(db_transaction)
     db.commit()
     db.refresh(db_transaction)
-    logger.info(f"Transaction created successfully. ID={db_transaction.id}")
+    logger.info("Transaction created successfully")
 
     # an imported transaction with the same amount, direction and date may already cover this one
     margin = timedelta(days=WINDOW_DAYS)
@@ -226,7 +226,7 @@ def update_transaction(
     db.commit()
     db.refresh(db_transaction)
     logger.info(
-        f"Transaction updated successfully. ID={db_transaction.id}, similar updated={changed_similar}"
+        "Transaction updated successfully; similar rows updated=%s", changed_similar
     )
 
     return db_transaction, changed_similar
@@ -251,7 +251,7 @@ def delete_transaction(
 
     db.delete(db_transaction)
     db.commit()
-    logger.info(f"Transaction deleted successfully. ID={transaction_id}")
+    logger.info("Transaction deleted successfully")
 
     return db_transaction
 

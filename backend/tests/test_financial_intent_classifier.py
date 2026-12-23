@@ -4,7 +4,7 @@ from app.services import financial_nlp_service as nlp
 def test_dataset():
     rows=clf.rows(); train={r['text'].casefold() for r in rows if r['split']=='train'}; test={r['text'].casefold() for r in rows if r['split']=='test'}
     assert not train & test
-    assert len(train)==140 and len(test)==28
+    assert len(train)==420 and len(test)==28
 
 def test_prediction():
     p=clf.predict('show budget usage')

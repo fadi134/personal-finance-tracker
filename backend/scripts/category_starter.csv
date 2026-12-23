@@ -319,3 +319,241 @@ recurring deposit maturity,Income,Investments & Savings
 redemption proceeds,Income,Investments & Savings
 dividend credit,Income,Investments & Savings
 dividend payout,Income,Investments & Savings
+bistro evening meal,Expense,Food & Dining
+canteen lunch coupon,Expense,Food & Dining
+tiffin service breakfast,Expense,Food & Dining
+chai tea shop,Expense,Food & Dining
+snack bar samosa,Expense,Food & Dining
+mess meal charges,Expense,Food & Dining
+dining outlet dosa,Expense,Food & Dining
+takeout biryani parcel,Expense,Food & Dining
+cafe cappuccino,Expense,Food & Dining
+restaurant supper,Expense,Food & Dining
+street food stall,Expense,Food & Dining
+pizza takeaway order,Expense,Food & Dining
+juice bar drink,Expense,Food & Dining
+ice cream parlour,Expense,Food & Dining
+catering meal plate,Expense,Food & Dining
+kirana store flour,Expense,Groceries
+provision store lentils,Expense,Groceries
+ration shop wheat,Expense,Groceries
+fresh produce market,Expense,Groceries
+vegetable vendor tomato,Expense,Groceries
+fruit shop oranges,Expense,Groceries
+daily milk packet,Expense,Groceries
+supermarket cereal,Expense,Groceries
+grocery oil spices,Expense,Groceries
+rice provisions purchase,Expense,Groceries
+fish market raw fish,Expense,Groceries
+pulses grocery shop,Expense,Groceries
+dairy milk shop,Expense,Groceries
+organic vegetable basket,Expense,Groceries
+grocery household staples,Expense,Groceries
+rickshaw ride fare,Expense,Transportation
+fuel bunk petrol,Expense,Transportation
+expressway road toll,Expense,Transportation
+ferry boat ticket,Expense,Transportation
+rail reservation fare,Expense,Transportation
+airport taxi trip,Expense,Transportation
+car park charge,Expense,Transportation
+metro travel card,Expense,Transportation
+city bus fare,Expense,Transportation
+scooter petrol refill,Expense,Transportation
+commuter train pass,Expense,Transportation
+cab booking ride,Expense,Transportation
+diesel fuel payment,Expense,Transportation
+transport travel pass,Expense,Transportation
+highway toll payment,Expense,Transportation
+lease rent instalment,Expense,Housing & Rent
+landlord monthly rental,Expense,Housing & Rent
+residential accommodation rent,Expense,Housing & Rent
+paying guest rent,Expense,Housing & Rent
+room lodging rent,Expense,Housing & Rent
+flat rental dues,Expense,Housing & Rent
+apartment lease rent,Expense,Housing & Rent
+housing rental charges,Expense,Housing & Rent
+hostel monthly lodging,Expense,Housing & Rent
+house owner rent,Expense,Housing & Rent
+rental accommodation payment,Expense,Housing & Rent
+tenant rent payment,Expense,Housing & Rent
+rent for residence,Expense,Housing & Rent
+lease of house,Expense,Housing & Rent
+room rent advance,Expense,Housing & Rent
+power electricity meter,Expense,Utilities
+broadband internet bill,Expense,Utilities
+mobile recharge prepaid,Expense,Utilities
+municipal water bill,Expense,Utilities
+lpg cylinder gas,Expense,Utilities
+electric power utility dues,Expense,Utilities
+fibre internet recharge,Expense,Utilities
+water sewerage utility,Expense,Utilities
+electric board payment,Expense,Utilities
+telephone service bill,Expense,Utilities
+cooking gas cylinder,Expense,Utilities
+postpaid phone bill,Expense,Utilities
+home internet plan,Expense,Utilities
+electricity supply charges,Expense,Utilities
+water supply payment,Expense,Utilities
+dentist tooth treatment,Expense,Healthcare
+pharmacy medicine tablets,Expense,Healthcare
+pathology lab blood test,Expense,Healthcare
+physio treatment session,Expense,Healthcare
+eye clinic examination,Expense,Healthcare
+hospital inpatient charges,Expense,Healthcare
+physician consultation fee,Expense,Healthcare
+diagnostic imaging scan,Expense,Healthcare
+medical laboratory test,Expense,Healthcare
+clinic vaccination fee,Expense,Healthcare
+doctor appointment charges,Expense,Healthcare
+chemist prescription medicine,Expense,Healthcare
+health screening checkup,Expense,Healthcare
+dental surgery fee,Expense,Healthcare
+hospital outpatient treatment,Expense,Healthcare
+coaching centre tuition,Expense,Education
+examination application fee,Expense,Education
+school textbook purchase,Expense,Education
+college enrolment fees,Expense,Education
+school tuition dues,Expense,Education
+online learning course,Expense,Education
+vocational training course,Expense,Education
+academy class fee,Expense,Education
+semester tuition charges,Expense,Education
+student registration fee,Expense,Education
+competitive exam coaching,Expense,Education
+education institute course,Expense,Education
+study materials book,Expense,Education
+electronics earphone purchase,Expense,Shopping
+garment shop trousers,Expense,Shopping
+shoe store footwear,Expense,Shopping
+furniture table purchase,Expense,Shopping
+home appliance showroom,Expense,Shopping
+clothing retail outlet,Expense,Shopping
+mobile phone accessory,Expense,Shopping
+departmental store handbag,Expense,Shopping
+watch retail shop,Expense,Shopping
+hardware tools purchase,Expense,Shopping
+fashion apparel order,Expense,Shopping
+computer keyboard purchase,Expense,Shopping
+home decor store,Expense,Shopping
+textile shop fabric,Expense,Shopping
+kitchen appliance purchase,Expense,Shopping
+cinema movie seat,Expense,Entertainment
+video streaming monthly plan,Expense,Entertainment
+live concert ticket,Expense,Entertainment
+bowling game session,Expense,Entertainment
+music app premium,Expense,Entertainment
+theme park admission,Expense,Entertainment
+theatre drama ticket,Expense,Entertainment
+gaming arcade tokens,Expense,Entertainment
+film theatre booking,Expense,Entertainment
+online video subscription,Expense,Entertainment
+sports match spectator ticket,Expense,Entertainment
+comedy show admission,Expense,Entertainment
+water park entry,Expense,Entertainment
+recreation club membership,Expense,Entertainment
+movie hall screening,Expense,Entertainment
+vehicle loan instalment,Expense,EMI & Loans
+housing mortgage emi,Expense,EMI & Loans
+personal finance loan dues,Expense,EMI & Loans
+student loan repayment,Expense,EMI & Loans
+scooter finance instalment,Expense,EMI & Loans
+mortgage monthly payment,Expense,EMI & Loans
+consumer loan emi,Expense,EMI & Loans
+gold pledged loan payment,Expense,EMI & Loans
+monthly loan principal,Expense,EMI & Loans
+education finance emi,Expense,EMI & Loans
+loan repayment debit,Expense,EMI & Loans
+bike finance emi,Expense,EMI & Loans
+home loan due,Expense,EMI & Loans
+instalment loan payment,Expense,EMI & Loans
+sip mutual fund purchase,Expense,Investments & Savings
+equity investment brokerage,Expense,Investments & Savings
+retirement pension fund,Expense,Investments & Savings
+index mutual fund purchase,Expense,Investments & Savings
+provident fund contribution,Expense,Investments & Savings
+government bond investment,Expense,Investments & Savings
+stock investment purchase,Expense,Investments & Savings
+monthly savings deposit,Expense,Investments & Savings
+securities investment payment,Expense,Investments & Savings
+nps retirement contribution,Expense,Investments & Savings
+investment fund subscription,Expense,Investments & Savings
+ppf savings deposit,Expense,Investments & Savings
+equity portfolio investment,Expense,Investments & Savings
+barber shop trim,Expense,Personal & Gifts
+spa body massage,Expense,Personal & Gifts
+hair salon styling,Expense,Personal & Gifts
+birthday gift purchase,Expense,Personal & Gifts
+wedding present money,Expense,Personal & Gifts
+beauty salon treatment,Expense,Personal & Gifts
+gift basket purchase,Expense,Personal & Gifts
+grooming parlour charge,Expense,Personal & Gifts
+hairdresser haircut,Expense,Personal & Gifts
+personal care spa,Expense,Personal & Gifts
+festival gift envelope,Expense,Personal & Gifts
+gift shop souvenir,Expense,Personal & Gifts
+salon manicure,Expense,Personal & Gifts
+beauty parlour service,Expense,Personal & Gifts
+consulting fees credit,Income,Income
+freelance work receipt,Income,Income
+wage payment received,Income,Income
+employee remuneration credit,Income,Income
+savings account interest credit,Income,Income
+private tuition earnings,Income,Income
+professional invoice receipt,Income,Income
+retirement pension credit,Income,Income
+monthly wage deposit,Income,Income
+business service earnings,Income,Income
+contractor fees received,Income,Income
+commission income credit,Income,Income
+bank interest earned,Income,Income
+part time salary receipt,Income,Income
+project invoice paid,Income,Income
+order cancellation reimbursement,Income,Refunds
+rental deposit refund,Income,Refunds
+card purchase reversal credit,Income,Refunds
+transaction failed reversal,Income,Refunds
+overpaid charges returned,Income,Refunds
+goods return money back,Income,Refunds
+booking cancelled credit,Income,Refunds
+merchant refund receipt,Income,Refunds
+duplicate payment reversed,Income,Refunds
+product return reimbursement,Income,Refunds
+fee refund credit,Income,Refunds
+cancelled ticket repayment,Income,Refunds
+purchase refund deposited,Income,Refunds
+excess charge refund,Income,Refunds
+payment reversal receipt,Income,Refunds
+birthday gift money received,Income,Personal & Gifts
+marriage gift credit,Income,Personal & Gifts
+festival present from family,Income,Personal & Gifts
+relative gifted money,Income,Personal & Gifts
+diwali present received,Income,Personal & Gifts
+graduation gift money,Income,Personal & Gifts
+christmas gift deposit,Income,Personal & Gifts
+friend sent birthday present,Income,Personal & Gifts
+cash gift from parents,Income,Personal & Gifts
+personal gift received,Income,Personal & Gifts
+family celebration present,Income,Personal & Gifts
+wedding cash gift,Income,Personal & Gifts
+gift from uncle,Income,Personal & Gifts
+festive gift credit,Income,Personal & Gifts
+mutual fund maturity proceeds,Income,Investments & Savings
+stock sale settlement credit,Income,Investments & Savings
+term deposit maturity principal,Income,Investments & Savings
+government bond maturity,Income,Investments & Savings
+recurring deposit principal returned,Income,Investments & Savings
+investment redemption amount,Income,Investments & Savings
+etf redemption proceeds,Income,Investments & Savings
+portfolio withdrawal credit,Income,Investments & Savings
+securities sale proceeds,Income,Investments & Savings
+fixed deposit closed principal,Income,Investments & Savings
+unit redemption credit,Income,Investments & Savings
+investment capital returned,Income,Investments & Savings
+sip fund redemption,Income,Investments & Savings
+equity shares sold proceeds,Income,Investments & Savings
+savings deposit maturity,Income,Investments & Savings
+community pharmacy,Expense,Healthcare
+retail pharmacy,Expense,Healthcare
+pharmacy dispensary,Expense,Healthcare
+pharmacy capsules,Expense,Healthcare
+pharmacy ointment,Expense,Healthcare

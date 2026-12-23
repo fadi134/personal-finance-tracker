@@ -20,6 +20,9 @@ origins = [
     "http://localhost:5173",
 ]
 
+register_exception_handlers(app)
+
+# CORS remains outside the error boundary so error responses carry CORS headers.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -36,7 +39,6 @@ app.include_router(dashboard.router)
 app.include_router(budgets.router)
 app.include_router(financial_assistant.router)
 app.include_router(digital_twin.router)
-register_exception_handlers(app)
 
 
 @app.get("/")

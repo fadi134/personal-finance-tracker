@@ -1,0 +1,45 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private databases and SQLite sidecar files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Local user-specific trained model artifacts (retain the shared starter model)
+category_models/user_*.json
+
+# Private statement fixtures (use synthetic/redacted replacements for sharing)
+tests/fixtures/sbi_sample.pdf
+tests/fixtures/canara_sample.pdf
+uploads/
+statements/
+
+# Environments and generated files
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.ruff_cache/
+.mypy_cache/
+*.log
+.Rhistory
+
+# Phase 7 generated local quality reports
+reports/phase7/
+
+# Local release environments and dependency snapshots
+.venv-release/
+requirements-before-phase8.txt

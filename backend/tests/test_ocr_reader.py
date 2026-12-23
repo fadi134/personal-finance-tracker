@@ -169,7 +169,7 @@ def test_real_ocr_canara_fixture():
 
 
 def test_ocr_upload_preview_then_confirm(monkeypatch):
-    pytest.importorskip('jose')
+    pytest.importorskip('jwt')
     pytest.importorskip('httpx')
     monkeypatch.setenv('SECRET_KEY', 'test-only-secret-not-for-production')
     from fastapi import FastAPI
@@ -191,7 +191,7 @@ def test_ocr_upload_preview_then_confirm(monkeypatch):
     with TestClient(app) as client:
         def upload(content, **data):
             return client.post('/import/pdf', data={'bank': 'federal', **data},
-                               files={'file': ('sample.pdf', content, 'application/pdf')})
+                               files={'file': ('sample.pdf', b'%PDF-1.7\n' + content, 'application/pdf')})
         first = upload(b'sample')
         assert first.status_code == 200
         preview = first.json()
