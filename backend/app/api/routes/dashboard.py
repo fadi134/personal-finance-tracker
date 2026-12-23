@@ -17,6 +17,7 @@ from app.services.dashboard_service import (
 )
 from app.schemas.dashboard import DashboardSummary
 from app.services.analytics_service import get_advanced_analytics
+from app.services.expense_prediction_service import get_expense_prediction
 
 router = APIRouter(
     prefix="/dashboard",
@@ -93,3 +94,13 @@ def advanced_dashboard(
         return get_advanced_analytics(db, current_user.id, start_date, end_date, granularity, limit)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@router.get('/expense-prediction')
+def expense_prediction(
+    months: int = Query(3, ge=1, le=3),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Forecast the next full calendar months using recorded historical spending."""
+    return get_expense_prediction(db, current_user.id, months)

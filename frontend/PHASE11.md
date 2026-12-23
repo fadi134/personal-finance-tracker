@@ -1,0 +1,2 @@
+# Phase 11 — Financial Digital Twin
+Read-only authenticated GET /digital-twin/profile. Displays recorded current-month metrics, estimated baseline, historical behaviour, recurring candidates, forecast availability and backend warnings. No actual savings balance or financial health score is inferred. Simulation remains Phase 12. Existing utility tests pass; production build and live API verification require local dependencies/backend.

@@ -1,0 +1,62 @@
+/* Shared fintech presentation; financial logic and API contracts are unchanged. */
+:root { --primary:#087f83; --background:#f3f6fa; --text:#14253b; --muted:#53657a; --radius:16px; --shadow:0 4px 18px #14253b0b; }
+body {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--text); background:var(--background);}
+.app-shell .sidebar {background:#14253b;color:#fff;border:0;width:260px;padding:26px 16px;}
+.app-shell .app-brand {color:#fff;font-size:21px;letter-spacing:-.7px;gap:10px;}
+.brand-mark {display:grid;place-items:center;width:38px;height:38px;background:#087f83;border-radius:12px;flex-shrink:0;}
+.app-brand small {font-size:11px;letter-spacing:0;background:#28465d;color:#c5f4ee;padding:3px 5px;border-radius:5px;vertical-align:middle;}
+.app-shell .app-navigation .nav-link {color:#d6e2ef;font-size:14px;font-weight:550;padding:12px;white-space:normal;}
+.app-navigation .nav-link svg {flex-shrink:0;}
+.app-shell .app-navigation .nav-link:hover {background:#263e55;color:white;}
+.app-shell .app-navigation .nav-link.active {background:#08767b;color:white;}
+.app-shell .sidebar-bottom .btn {color:#ffd0d0;border-color:#a76b76;}
+.app-shell .sidebar-bottom .btn:hover {background:#8d3343;color:white;}
+.mobile-nav-toggle {display:none;}
+.app-shell .app-topbar {padding:16px 30px;border-color:#dfe7ef;}
+.app-shell .app-account {color:#08696d;text-decoration:none;}
+.app-shell .main-content {background:var(--background);padding:28px 30px 100px;max-width:1600px;margin:auto;}
+.app-shell h2 {letter-spacing:-.7px;font-size:clamp(1.5rem,2.5vw,2rem);}
+.app-shell h5 {font-size:1rem;letter-spacing:-.15px;}
+.app-shell .card {border:1px solid #dfe7ef!important;border-radius:16px!important;box-shadow:var(--shadow)!important;transform:none;min-width:0;}
+.app-shell .card:hover {transform:none;}
+.app-shell .card-body {padding:clamp(14px,2vw,22px);min-width:0;}
+.app-shell .btn,.mm-assistant .btn {border-radius:9px;font-weight:600;height:auto;min-height:36px;transform:none;}
+.app-shell .btn-primary,.mm-assistant .btn-primary,.login-page .btn-primary {--bs-btn-bg:#08767b;--bs-btn-border-color:#08767b;--bs-btn-hover-bg:#075e62;--bs-btn-hover-border-color:#075e62;--bs-btn-active-bg:#075e62;--bs-btn-active-border-color:#075e62;--bs-btn-disabled-bg:#08767b;--bs-btn-disabled-border-color:#08767b;}
+.app-shell .btn-outline-primary {--bs-btn-color:#08696d;--bs-btn-border-color:#a2c8c9;--bs-btn-hover-bg:#08767b;--bs-btn-hover-border-color:#08767b;--bs-btn-active-bg:#08767b;--bs-btn-active-border-color:#08767b;}
+.app-shell .form-control,.app-shell .form-select {height:auto;min-height:40px;border-radius:9px;padding:9px 12px;border-color:#cbd6e2;}
+.app-shell .form-control:focus,.app-shell .form-select:focus {border-color:#08767b;box-shadow:0 0 0 .2rem #08767b22;}
+.app-shell .table th,.app-shell .table td {padding:12px 14px;vertical-align:middle;}
+.app-shell .table th {background:#eef3f8;color:#40536a;font-size:.8rem;}
+.app-shell .table td {font-size:.9rem;overflow-wrap:anywhere;}
+.app-shell .table .btn {width:auto;height:auto;min-width:36px;}
+.app-shell .table-responsive {border-radius:10px;}
+.app-shell .dashboard-metric {background:#f4f8fa;border-color:#dce8ec!important;border-radius:12px!important;}
+.dashboard-metric .fw-bold {font-variant-numeric:tabular-nums;color:#17394c;}
+.app-shell .dashboard-heading {padding-top:6px;}
+.mm-loading {min-height:70px;display:grid;gap:10px;align-content:center;}
+.mm-loading span[aria-hidden] {height:13px;border-radius:6px;background:linear-gradient(90deg,#e4ebf1,#f5f8fb,#e4ebf1);background-size:200% 100%;animation:mm-shimmer 1.5s infinite linear;}
+.mm-loading span[aria-hidden]:last-child {width:65%;}
+@keyframes mm-shimmer {to {background-position:-200% 0;}}
+.mm-assistant .mm-launcher {background:#08767b;box-shadow:0 6px 24px #14253b44;}
+.mm-assistant .mm-chat {border-radius:18px;box-shadow:0 16px 48px #14253b33;}
+.mm-assistant .mm-chat-header {background:#14253b;}
+.mm-assistant .mm-user {background:#08767b;}
+.mm-assistant .mm-chat-body {background:#f3f6fa;}
+.mm-assistant .mm-chat-form textarea {height:auto;}
+.login-page {background:#14253b;}
+.login-page .login-left {background:linear-gradient(145deg,#14253b,#08696d);}
+.login-page .login-container {background:transparent;}
+@media(max-width:767.98px){
+ .app-shell .sidebar {width:100%;height:auto;padding:12px 16px;}
+ .app-shell .app-brand {margin-bottom:8px;}
+ .mobile-nav-toggle {display:block;align-self:flex-start;}
+ .app-shell .app-navigation,.app-shell .sidebar-bottom {display:none;}
+ .app-shell .app-navigation.is-expanded {display:flex;flex-direction:column;margin-top:10px;}
+ .app-shell .sidebar-bottom.is-expanded {display:block;align-self:stretch;}
+ .app-shell .app-topbar {padding:12px 16px;}
+ .app-shell .main-content {padding:18px 14px 90px;}
+ .app-shell .table td,.app-shell .table th {padding:9px 10px;}
+ .login-page {padding:16px;}
+ .login-page .bg-white {padding:24px!important;}
+}
+@media(prefers-reduced-motion:reduce){.app-shell *, .mm-assistant *, .mm-loading span {animation:none!important;transition:none!important;scroll-behavior:auto!important;}}

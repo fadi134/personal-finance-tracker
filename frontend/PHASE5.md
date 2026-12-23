@@ -1,0 +1,1 @@
+Phase 5: debounced category suggestions for new transactions, explicit manual selection, source/confidence/reason in table, and coverage report. No backend changes. Group review and spot checks deferred to Phase 6. Run npm ci, node --test tests/*.test.js, npm run build, npm run dev.

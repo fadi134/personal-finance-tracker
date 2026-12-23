@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { getApiError } from "../utils/apiError";
 import { registerUser } from "../services/authService";
 
 function Register() {
@@ -25,6 +26,8 @@ function Register() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        if (loading) return;
+        if (formData.username.trim().length < 3) { setError("Username must contain at least 3 characters."); return; }
         setLoading(true);
         setError("");
         setMessage("");
@@ -41,8 +44,7 @@ function Register() {
         } catch (err) {
 
             setError(
-                err.response?.data?.detail ||
-                    "Registration failed"
+                getApiError(err, "Registration failed")
             );
         }
 
@@ -50,9 +52,9 @@ function Register() {
     };
 
     return (
-        <div className="container d-flex justify-content-center align-items-center vh-100">
+        <div className="container d-flex justify-content-center align-items-center min-vh-100 py-4">
 
-            <div className="card shadow p-4" style={{ width: "420px" }}>
+            <div className="card shadow p-4" style={{ width: "420px", maxWidth: "100%" }}>
 
                 <h2 className="text-center mb-4">
                     Create Account
@@ -76,6 +78,9 @@ function Register() {
                         className="form-control mb-3"
                         placeholder="Username"
                         name="username"
+                        minLength={3}
+                        maxLength={50}
+                        autoComplete="username"
                         value={formData.username}
                         onChange={handleChange}
                         required
@@ -86,6 +91,7 @@ function Register() {
                         placeholder="Email"
                         type="email"
                         name="email"
+                        autoComplete="email"
                         value={formData.email}
                         onChange={handleChange}
                         required
@@ -96,6 +102,9 @@ function Register() {
                         placeholder="Password"
                         type="password"
                         name="password"
+                        minLength={8}
+                        maxLength={72}
+                        autoComplete="new-password"
                         value={formData.password}
                         onChange={handleChange}
                         required

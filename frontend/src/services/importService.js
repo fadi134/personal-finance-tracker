@@ -1,24 +1,12 @@
-import api from "./api";
-
-export const uploadPDF = async (file, bank) => {
-
-    const formData = new FormData();
-
-    formData.append("bank", bank);
-    formData.append("file", file);
-
-    const response = await api.post("/import/pdf", formData);
-
-    return response.data;
-};
-
-export const uploadCSV = async (file) => {
-
-    const formData = new FormData();
-
-    formData.append("file", file);
-
-    const response = await api.post("/import/csv", formData);
-
-    return response.data;
-};
+import api from './api';
+export async function uploadPDF(file, bank, password = '', token = '') {
+    const form = new FormData();
+    form.append('file', file); form.append('bank', bank);
+    if (password) form.append('password', password);
+    if (token) form.append('ocr_preview_token', token);
+    return (await api.post('/import/pdf', form)).data;
+}
+export async function uploadCSV(file, skipInvalid = false) {
+    const form = new FormData(); form.append('file', file);
+    return (await api.post('/import/csv', form, {params:{skip_invalid:skipInvalid}})).data;
+}

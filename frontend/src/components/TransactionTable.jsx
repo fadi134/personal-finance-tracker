@@ -1,3 +1,4 @@
+import { confidenceLabel } from "../utils/categoryConfidence";
 import { FaEdit, FaTrash } from "react-icons/fa";
 
 function TransactionTable({
@@ -8,7 +9,7 @@ function TransactionTable({
     return (
         <div className="card border-0 shadow-sm rounded-4">
 
-            <div className="card-body p-0">
+            <div className="card-body p-0 table-responsive">
 
                 <table className="table align-middle mb-0">
 
@@ -46,15 +47,18 @@ function TransactionTable({
 
                                     <td>
                                         <strong>{t.description}</strong>
+                                        {t.notes && <div className="small text-muted">{t.notes}</div>}
                                     </td>
 
                                     <td>
 
                                         <span className="badge rounded-pill bg-light text-dark px-3 py-2">
 
-                                            {t.category}
+                                            {t.category ?? "Uncategorized"}
 
                                         </span>
+                                        <div className="small text-muted">{t.category_source ?? "Unknown source"} · {confidenceLabel(t.confidence)}</div>
+                                        {t.category_reason && <div className="small text-muted">{t.category_reason}</div>}
 
                                     </td>
 
@@ -90,6 +94,7 @@ function TransactionTable({
 
                                         <button
                                             className="btn btn-outline-primary btn-sm me-2 rounded-circle"
+                                            aria-label="Edit transaction"
                                             onClick={() => onEdit(t)}
                                         >
 
@@ -99,6 +104,7 @@ function TransactionTable({
 
                                         <button
                                             className="btn btn-outline-danger btn-sm rounded-circle"
+                                            aria-label="Delete transaction"
                                             onClick={() => onDelete(t.id)}
                                         >
 

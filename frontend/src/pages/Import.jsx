@@ -1,343 +1,61 @@
-import { useState } from "react";
-import MainLayout from "../layouts/MainLayout";
-import { uploadPDF, uploadCSV } from "../services/importService";
+import {useRef,useState} from 'react';
+import {Link} from 'react-router-dom';
+import MainLayout from '../layouts/MainLayout';
+import {uploadPDF,uploadCSV} from '../services/importService';
+import {getApiError} from '../utils/apiError';
+import {validateFile,importSummary} from '../utils/importResult';
 
-function Import() {
-    const [file, setFile] = useState(null);
-    const [bank, setBank] = useState("canara");
-    const [result, setResult] = useState(null);
-    const [loading, setLoading] = useState(false);
-
-    const handleUpload = async (type) => {
-        if (!file) {
-            alert("Please select a file.");
-            return;
-        }
-
-        try {
-            setLoading(true);
-
-            let response;
-
-            if (type === "pdf") {
-                response = await uploadPDF(file, bank);
-            } else {
-                response = await uploadCSV(file);
+export default function Import(){
+    const [type,setType]=useState('pdf');
+    const [bank,setBank]=useState('sbi');
+    const [file,setFile]=useState(null);
+    const [password,setPassword]=useState('');
+    const [busy,setBusy]=useState(false);
+    const [error,setError]=useState('');
+    const [details,setDetails]=useState([]);
+    const [canSkip,setCanSkip]=useState(false);
+    const [preview,setPreview]=useState(null);
+    const [verified,setVerified]=useState(false);
+    const [result,setResult]=useState(null);
+    const lock=useRef(false);
+    const input=useRef(null);
+    function reset(){setError('');setDetails([]);setCanSkip(false);setPreview(null);setVerified(false);setResult(null);}
+    async function submit({skip=false,confirm=false}={}){
+        if(lock.current)return;
+        const invalid=validateFile(file,type); if(invalid){setError(invalid);return;}
+        if(confirm && (!verified || !preview?.ocr_preview_token))return;
+        if(skip && (!canSkip || !window.confirm('Import valid CSV rows and skip invalid rows?')))return;
+        lock.current=true;setBusy(true);setError('');setDetails([]);setCanSkip(false);setResult(null);
+        try{
+            const data=type==='pdf'?await uploadPDF(file,bank,password,confirm?preview.ocr_preview_token:''):await uploadCSV(file,skip);
+            if(data.confirmation_required){
+                if(!Array.isArray(data.transactions)||!data.ocr_preview_token)throw new Error('Invalid OCR preview');
+                setPreview(data);setVerified(false);
+            }else{
+                setResult({...data,counts:importSummary(data,type)});setPreview(null);setVerified(false);setPassword('');setFile(null);if(input.current)input.current.value='';
             }
-
-            console.log("Import Result:", response);
-            setResult(response);
-
-        } catch (err) {
-
-            console.error(err);
-
-            setResult({
-                message: "Import failed.",
-                imported: 0,
-                skipped_duplicates: 0,
-            });
-
-        } finally {
-
-            setLoading(false);
-
-        }
-    };
-
-    return (
-        <MainLayout>
-
-            <div className="d-flex justify-content-between align-items-center mb-4">
-
-                <div>
-
-                    <h2 className="fw-bold">
-                        Import Bank Statement
-                    </h2>
-
-                    <p className="text-muted">
-                        Upload your PDF or CSV statement to automatically import transactions.
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div className="card border-0 shadow rounded-4 p-4">
-
-                <div className="mb-4">
-
-                    <label className="form-label fw-semibold">
-
-                        Select Bank
-
-                    </label>
-
-                    <select
-                        className="form-select form-select-lg"
-                        value={bank}
-                        onChange={(e) => setBank(e.target.value)}
-                    >
-
-                        <option value="canara">🏦 Canara Bank</option>
-                        <option value="sbi">🏦 State Bank of India</option>
-                        <option value="hdfc">🏦 HDFC Bank</option>
-                        <option value="icici">🏦 ICICI Bank</option>
-                        <option value="axis">🏦 Axis Bank</option>
-                        <option value="federal">🏦 Federal Bank</option>
-                        <option value="union">🏦 Union Bank</option>
-                        <option value="bob">🏦 Bank of Baroda</option>
-
-                    </select>
-
-                </div>
-
-                <div
-                    className="border border-2 rounded-4 text-center p-5 mb-4"
-                    style={{
-                        borderStyle: "dashed",
-                        background: "#F8FAFC",
-                    }}
-                >
-
-                    <div style={{ fontSize: "60px" }}>
-                        📄
-                    </div>
-
-                    <h4 className="mt-3 fw-bold">
-                        Upload Statement
-                    </h4>
-
-                    <p className="text-muted">
-                        Choose a PDF or CSV statement from your computer
-                    </p>
-
-                    <input
-                        type="file"
-                        className="form-control mt-4"
-                        accept=".pdf,.csv"
-                        onChange={(e) => setFile(e.target.files[0])}
-                    />
-
-                </div>
-
-                {file && (
-
-                    <div className="card bg-light border-0 rounded-4 mb-4">
-
-                        <div className="card-body">
-
-                            <div className="d-flex justify-content-between align-items-center">
-
-                                <div>
-
-                                    <h6 className="mb-1">
-
-                                        📄 {file.name}
-
-                                    </h6>
-
-                                    <small className="text-muted">
-
-                                        {(file.size / 1024).toFixed(2)} KB
-
-                                    </small>
-
-                                </div>
-
-                                <span className="badge bg-primary px-3 py-2">
-
-                                    Ready
-
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                )}
-
-                {loading && (
-
-                    <div className="text-center py-5">
-
-                        <div
-                            className="spinner-border text-primary"
-                            style={{
-                                width: "4rem",
-                                height: "4rem",
-                            }}
-                        ></div>
-
-                        <h4 className="mt-4">
-
-                            Processing Statement...
-
-                        </h4>
-
-                        <p className="text-muted">
-
-                            Detecting merchants...
-
-                            <br />
-
-                            Categorizing transactions...
-
-                            <br />
-
-                            Checking duplicates...
-
-                        </p>
-
-                    </div>
-
-                )}
-
-                <div className="d-grid gap-3">
-
-                    <button
-                        className="btn btn-primary btn-lg rounded-3"
-                        onClick={() => handleUpload("pdf")}
-                        disabled={loading}
-                    >
-
-                        Upload PDF Statement
-
-                    </button>
-
-                    <button
-                        className="btn btn-outline-success btn-lg rounded-3"
-                        onClick={() => handleUpload("csv")}
-                        disabled={loading}
-                    >
-
-                        Upload CSV Statement
-
-                    </button>
-
-                </div>
-
-                {result && (
-
-                    <>
-
-                        <div className="row mt-5">
-
-                            <div className="col-md-4">
-
-                                <div className="card border-0 shadow-sm rounded-4">
-
-                                    <div className="card-body text-center">
-
-                                        <h2 className="text-success">
-
-                                            {result.imported}
-
-                                        </h2>
-
-                                        <p className="mb-0">
-
-                                            Imported
-
-                                        </p>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div className="col-md-4">
-
-                                <div className="card border-0 shadow-sm rounded-4">
-
-                                    <div className="card-body text-center">
-
-                                        <h2 className="text-warning">
-
-                                            {result.skipped_duplicates}
-
-                                        </h2>
-
-                                        <p className="mb-0">
-
-                                            Duplicates
-
-                                        </p>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div className="col-md-4">
-
-                                <div className="card border-0 shadow-sm rounded-4">
-
-                                    <div className="card-body text-center">
-
-                                        <h2 className="text-primary">
-
-                                            {(result.imported || 0) + (result.skipped_duplicates || 0)}
-
-                                        </h2>
-
-                                        <p className="mb-0">
-
-                                            Processed
-
-                                        </p>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        {result.imported === 0 ? (
-
-                            <div className="alert alert-warning rounded-4 mt-4">
-
-                                <h5>
-
-                                    ⚠ No New Transactions
-
-                                </h5>
-
-                                This statement has already been imported.
-
-                            </div>
-
-                        ) : (
-
-                            <div className="alert alert-success rounded-4 mt-4">
-
-                                <h5>
-
-                                    🎉 Import Successful
-
-                                </h5>
-
-                                {result.imported} new transaction(s) imported successfully.
-
-                            </div>
-
-                        )}
-
-                    </>
-
-                )}
-
-            </div>
-
-        </MainLayout>
-    );
+        }catch(e){
+            const d=e.response?.data?.detail;
+            setError(typeof d?.message==='string'?d.message:getApiError(e,'Import failed or its outcome is uncertain. Check Transactions before retrying.'));
+            setDetails([...(Array.isArray(d?.errors)?d.errors:[]),...(Array.isArray(d?.warnings)?d.warnings:[])]);
+            setCanSkip(type==='csv' && !skip && e.response?.status===422 && typeof d?.message==='string' && d.message.includes('skip_invalid=true'));
+            if(confirm){setPreview(null);setVerified(false);}
+        }finally{lock.current=false;setBusy(false);}
+    }
+    const messages=(items)=>Array.isArray(items)&&items.length>0&&<ul className="mb-0">{items.map((v,i)=><li key={i}>{String(v)}</li>)}</ul>;
+    return <MainLayout><h2>Import bank statement</h2><p className="text-muted">Upload a PDF or CSV. Transactions are categorized and duplicate checks are performed by the backend.</p>
+        <form className="card p-4 mb-4" onSubmit={e=>{e.preventDefault();submit();}}>
+            <fieldset disabled={busy || !!preview}>
+                <label className="form-label d-block">File format<select className="form-select" value={type} onChange={e=>{reset();setType(e.target.value);setFile(null);setPassword('');if(input.current)input.current.value='';}}><option value="pdf">PDF statement</option><option value="csv">CSV statement</option></select></label>
+                {type==='pdf'?<><label className="form-label d-block">Bank<select className="form-select" value={bank} onChange={e=>{reset();setBank(e.target.value);}}><option value="sbi">State Bank of India</option><option value="canara">Canara Bank</option><option value="federal">Federal Bank</option></select></label><label className="form-label d-block">PDF password (if required)<input type="password" autoComplete="off" className="form-control" value={password} onChange={e=>{reset();setPassword(e.target.value);}}/></label></>:<p className="small">CSV headers: date, description, amount, transaction_type (Income or Expense). Debit and credit columns are also supported. Maximum 5,000 rows.</p>}
+                <label className="form-label d-block">Statement file<input ref={input} type="file" className="form-control" accept={type==='pdf'?'.pdf':'.csv'} onChange={e=>{reset();setFile(e.target.files?.[0]||null);}}/></label>
+                <p className="small text-muted">Maximum {type==='pdf'?10:5} MB. CSV and text PDF uploads import directly; scanned PDFs may require OCR confirmation.</p>
+                <button className="btn btn-primary" disabled={!file || busy}> {busy?'Processing…':'Upload statement'}</button>
+            </fieldset>
+        </form>
+        {busy&&<p role="status">Processing statement. Please wait.</p>}
+        {error&&<div className="alert alert-danger" role="alert">{error}{messages(details)}{canSkip&&<button className="btn btn-outline-danger mt-2" disabled={busy} onClick={()=>submit({skip:true})}>Import valid rows only</button>}</div>}
+        {preview&&<section className="card p-3 mb-4"><h4>Verify scanned statement</h4><p>{preview.message} OCR pages: {preview.ocr_pages?.join(', ')}. Parsed: {preview.parsed}. Nothing imported yet.</p>{messages(preview.warnings)}<div className="table-responsive"><table className="table table-sm"><thead><tr>{['Date','Original description','Type','Amount','Balance','Reference','Warnings'].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{preview.transactions.map((r,i)=><tr key={i}><td>{r.date}</td><td>{r.raw_description||r.description}</td><td>{r.transaction_type}</td><td>{r.amount}</td><td>{r.balance??'—'}</td><td>{r.external_ref??'—'}</td><td>{r.warnings?.join('; ')}</td></tr>)}</tbody></table></div><label className="mb-3"><input type="checkbox" checked={verified} disabled={busy} onChange={e=>setVerified(e.target.checked)}/> I checked every extracted transaction against the original statement.</label><div className="d-flex gap-2"><button className="btn btn-primary" disabled={!verified||busy} onClick={()=>submit({confirm:true})}>Confirm import</button><button className="btn btn-outline-secondary" disabled={busy} onClick={()=>{reset();setPassword('');setFile(null);if(input.current)input.current.value='';}}>Discard preview</button></div></section>}
+        {result&&<section className="card p-3"><h4>Import completed</h4><p>{result.message||result.filename} {result.extraction_method&&` · ${result.extraction_method} extraction`}</p><div className="row g-2">{Object.entries(result.counts).filter(([,v])=>v!=null).map(([k,v])=><div className="col-6 col-md-4" key={k}><div className="border rounded p-3"><strong className="fs-4">{v}</strong><div className="text-capitalize">{k==='review'?'Needs review':k==='merged'?'Merged with manual':k}</div></div></div>)}</div>{messages(result.warnings)}{messages(result.errors)}<div className="d-flex gap-2 mt-3"><Link className="btn btn-outline-primary" to="/transactions">Transactions</Link><Link className="btn btn-primary" to="/review">Review Centre</Link></div></section>}
+    </MainLayout>;
 }
-
-export default Import;

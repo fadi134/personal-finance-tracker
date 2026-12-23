@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "../styles/profile.css";
 import MainLayout from "../layouts/MainLayout";
-import { getProfile } from "../services/profileService";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { getApiError } from "../utils/apiError";
 import { changePassword } from "../services/passwordService";
 import {
     FaUserCircle,
@@ -17,27 +19,16 @@ import {
 
 function Profile() {
 
-    const [user, setUser] = useState(null);
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
 
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
 
-    useEffect(() => {
-        loadProfile();
-    }, []);
-
-    const loadProfile = async () => {
-        try {
-            const data = await getProfile();
-            setUser(data);
-        } catch (err) {
-            console.error(err);
-        }
-    };
-
     const handlePasswordChange = async () => {
 
+        if (newPassword.length < 8 || newPassword.length > 72) { alert("New password must be 8–72 characters."); return; }
         if (newPassword !== confirmPassword) {
             alert("New passwords do not match.");
             return;
@@ -59,8 +50,7 @@ function Profile() {
         } catch (err) {
 
             alert(
-                err.response?.data?.detail ||
-                "Failed to change password."
+                getApiError(err, "Failed to change password.")
             );
 
         }
@@ -339,7 +329,7 @@ function Profile() {
                                     <button
                                         className="btn btn-primary w-100"
                                         onClick={() =>
-                                            window.location.href="/dashboard"
+                                            navigate("/dashboard")
                                         }
                                     >
 
@@ -356,7 +346,7 @@ function Profile() {
                                     <button
                                         className="btn btn-success w-100"
                                         onClick={() =>
-                                            window.location.href="/transactions"
+                                            navigate("/transactions")
                                         }
                                     >
 
@@ -372,13 +362,7 @@ function Profile() {
 
                                     <button
                                         className="btn btn-danger w-100"
-                                        onClick={() => {
-
-                                            localStorage.removeItem("finance_token");
-
-                                            window.location.href="/login";
-
-                                        }}
+                                        onClick={logout}
                                     >
 
                                         <FaSignOutAlt className="me-2"/>

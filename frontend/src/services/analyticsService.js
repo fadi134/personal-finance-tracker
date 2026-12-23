@@ -1,16 +1,11 @@
-import api from "./api";
+export {
+    getDashboardSummary as getSummary,
+    getCategorySummary as getCategories,
+    getMonthlySummary as getMonthly,
+} from "./dashboardService";
 
-export const getSummary = async () => {
-    const response = await api.get("/dashboard/summary");
-    return response.data;
-};
-
-export const getCategories = async () => {
-    const response = await api.get("/dashboard/categories");
-    return response.data;
-};
-
-export const getMonthly = async () => {
-    const response = await api.get("/dashboard/monthly");
-    return response.data;
-};
+import api from './api';
+export async function getAdvancedAnalytics(params, signal) {
+    const { data } = await api.get('/dashboard/analytics', { params, signal });
+    return data;
+}

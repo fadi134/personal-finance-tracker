@@ -19,3 +19,4 @@ export const getRecentTransactions = async () => {
     const response = await api.get("/dashboard/recent");
     return response.data;
 };
+

@@ -7,6 +7,8 @@ from app.api.routes import (
     pdf_import,
     dashboard,
     budgets,
+    financial_assistant,
+    digital_twin,
     auth,
 )
 
@@ -32,6 +34,8 @@ app.include_router(import_routes.router)
 app.include_router(pdf_import.router)
 app.include_router(dashboard.router)
 app.include_router(budgets.router)
+app.include_router(financial_assistant.router)
+app.include_router(digital_twin.router)
 register_exception_handlers(app)
 
 

@@ -13,7 +13,7 @@ function RecentTransactions() {
             const data = await getRecentTransactions();
             setTransactions(data);
         } catch (err) {
-            console.error(err);
+
         }
     };
 

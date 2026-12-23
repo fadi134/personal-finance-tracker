@@ -1,0 +1,2 @@
+# Phase 8 — Budgets
+Uses the authenticated /budgets routes from backend (2).zip. Monthly reports, create, PATCH amount/threshold, delete, category list and 1–36 month history. Overall and category budgets overlap. Spending and alerts are backend-calculated. Run npm ci, node --test tests/*.test.js, npm run build, npm run dev. Verify live CRUD, duplicate conflict, thresholds and history. No backend changes; existing budget migration must be applied if missing.

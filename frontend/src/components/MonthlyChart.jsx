@@ -40,9 +40,10 @@ function MonthlyChart() {
                 {
                     label: "Expense",
                     data: data.map((x) => x.expense),
-                    backgroundColor: ["#dc3545", "#ffc107", "#198754", "#0d6efd", "#6f42c1", "#fd7e14", "#20c997", "#6610f2", "#e83e8c", "#fd7e14"],
+                    backgroundColor: ["#dc3545"],
                     borderColor: "#ffffff",
                     borderWidth: 2,
+                    borderRadius: 8,
                 },
             ],
         });

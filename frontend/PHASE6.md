@@ -1,0 +1,2 @@
+# Phase 6 — Review Centre
+Protected /review route: merchant groups, same-day batches, individual review, spot checks and recategorization preview/apply. Group application can propagate to other unconfirmed matching payees; explicit confirmation is required. Groups above 500 IDs must be reviewed individually. Existing dependencies unchanged. Run npm ci, node --test tests/*.test.js, npm run build, npm run dev. Live backend and browser verification required.

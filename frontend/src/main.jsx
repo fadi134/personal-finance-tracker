@@ -9,6 +9,8 @@ import "./styles/sidebar.css";
 import "./styles/layout.css";
 import "./styles/table.css";
 import "./styles/modal.css";
+import "./styles/refinement.css";
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />

@@ -1,188 +1,38 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import {useEffect,useState} from 'react';
+import {Link} from 'react-router-dom';
+import MainLayout from '../layouts/MainLayout';
+import api from '../services/api';
+import {money,percent} from '../utils/analytics';
+import {getApiError} from '../utils/apiError';
+import {dashboardInsights} from '../utils/dashboard';
+import {ResponsiveContainer,BarChart,Bar,XAxis,YAxis,Tooltip,CartesianGrid} from 'recharts';
 
-import MainLayout from "../layouts/MainLayout";
-
-import SummaryCard from "../components/SummaryCard";
-import RecentTransactions from "../components/RecentTransactions";
-import CategoryChart from "../components/CategoryChart";
-import MonthlyChart from "../components/MonthlyChart";
-
-import { getDashboardSummary } from "../services/dashboardService";
-
-function Dashboard() {
-
-    const navigate = useNavigate();
-
-    const [summary, setSummary] = useState(null);
-
-    useEffect(() => {
-        loadDashboard();
-    }, []);
-
-    const loadDashboard = async () => {
-        try {
-            const data = await getDashboardSummary();
-            setSummary(data);
-        } catch (err) {
-            console.error(err);
-        }
-    };
-
-    if (!summary) {
-        return (
-            <MainLayout>
-                <h3>Loading Dashboard...</h3>
-            </MainLayout>
-        );
-    }
-
-    return (
-        <MainLayout>
-
-            {/* Welcome Header */}
-
-            <div className="d-flex justify-content-between align-items-center mb-4">
-
-                <div>
-
-                    <h2 className="fw-bold">
-                        Welcome 👋
-                    </h2>
-
-                    <p className="text-muted mb-0">
-                        Here's your financial overview.
-                    </p>
-
-                </div>
-
-                <div className="text-end">
-
-                    <h5 className="fw-bold text-primary mb-0">
-                        MoneyMate
-                    </h5>
-
-                    <small className="text-muted">
-                        Personal Finance Tracker
-                    </small>
-
-                </div>
-
-            </div>
-
-            {/* Summary Cards */}
-
-            <div className="row">
-
-                <SummaryCard
-                    title="Income"
-                    value={`₹${summary.total_income}`}
-                    color="#22C55E"
-                    icon="💰"
-                />
-
-                <SummaryCard
-                    title="Expense"
-                    value={`₹${summary.total_expense}`}
-                    color="#EF4444"
-                    icon="💸"
-                />
-
-                <SummaryCard
-                    title="Balance"
-                    value={`₹${summary.balance}`}
-                    color="#2563EB"
-                    icon="💳"
-                />
-
-                <SummaryCard
-                    title="Transactions"
-                    value={summary.total_transactions}
-                    color="#7C3AED"
-                    icon="📊"
-                />
-
-            </div>
-
-            {/* Quick Actions */}
-
-            <div className="card shadow-sm border-0 mt-3 mb-4">
-
-                <div className="card-body">
-
-                    <h5 className="mb-3">
-
-                        Quick Actions
-
-                    </h5>
-
-                    <div className="d-flex gap-3 flex-wrap">
-
-                        <button
-                            className="btn btn-primary"
-                            onClick={() => navigate("/transactions")}
-                        >
-                            + Add Transaction
-                        </button>
-
-                        <button
-                            className="btn btn-success"
-                            onClick={() => navigate("/import")}
-                        >
-                            📄 Import Statement
-                        </button>
-
-                        <button
-                            className="btn btn-warning text-white"
-                            onClick={() => navigate("/analytics")}
-                        >
-                            📈 View Analytics
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            {/* Charts */}
-
-            <div className="row">
-
-                <div className="col-lg-7 mb-4">
-
-                    <MonthlyChart />
-
-                </div>
-
-                <div className="col-lg-5 mb-4">
-
-                    <CategoryChart />
-
-                </div>
-
-            </div>
-
-            {/* Recent Transactions */}
-
-            <div className="card shadow-sm border-0">
-
-                <div className="card-body">
-
-                    <h5 className="mb-3">
-
-                        Recent Transactions
-
-                    </h5>
-
-                    <RecentTransactions />
-
-                </div>
-
-            </div>
-
-        </MainLayout>
-    );
+const endpoints={summary:'/dashboard/summary',monthly:'/dashboard/monthly',categories:'/dashboard/categories',recent:'/dashboard/recent',budgets:'/budgets',review:'/transactions/categorization-report',twin:'/digital-twin/profile'};
+function Panel({title,link,children}){return <section className="card border-0 shadow-sm h-100"><div className="card-body"><div className="d-flex justify-content-between align-items-start gap-2 mb-3"><h5 className="fw-bold mb-0">{title}</h5>{link&&<Link to={link} className="small">View details</Link>}</div>{children}</div></section>;}
+function Metrics({items}){return <div className="row g-2">{items.map(([label,value])=><div className="col-6 col-lg-3" key={label}><div className="dashboard-metric border rounded p-3 h-100"><small className="text-muted">{label}</small><div className="fs-5 fw-bold text-break">{value}</div></div></div>)}</div>;}
+function Table({headers,rows}){return rows.length?<div className="table-responsive"><table className="table table-sm align-middle mb-0"><thead><tr>{headers.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table></div>:<p className="text-muted mb-0">No records available.</p>;}
+export default function Dashboard(){
+    const [revision,setRevision]=useState(0),[results,setResults]=useState({});
+    useEffect(()=>{const controller=new AbortController();for(const [key,url] of Object.entries(endpoints)){api.get(url,{signal:controller.signal}).then(({data})=>{if(!controller.signal.aborted)setResults(prev=>({...prev,[key]:{revision,data}}));}).catch(e=>{if(!controller.signal.aborted)setResults(prev=>({...prev,[key]:{revision,error:getApiError(e,'Unable to load this section.')}}));});}return()=>controller.abort();},[revision]);
+    const current=key=>results[key]?.revision===revision?results[key]:null;
+    const data=key=>current(key)?.data;
+    const render=(key,fn)=>{const r=current(key);return !r?<div role="status" className="mm-loading"><span className="visually-hidden">Loading section…</span><span aria-hidden="true"/><span aria-hidden="true"/></div>:r.error?<p className="text-danger" role="alert">{r.error}</p>:fn(r.data);};
+    const insights=dashboardInsights(data('twin'),data('budgets'),data('review'));
+    const complete=['twin','budgets','review'].every(k=>current(k)?.data);
+    return <MainLayout><div className="dashboard-heading d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><h2 className="fw-bold mb-0">Financial Dashboard</h2><button className="btn btn-outline-primary" onClick={()=>setRevision(n=>n+1)}>Refresh dashboard</button></div><p className="text-muted">Your recorded finances, spending alerts and estimated future cash flow in one place.</p>
+    <div className="d-flex flex-wrap gap-2 mb-4">{[['/transactions','Transactions'],['/import','Import statement'],['/analytics','Analytics'],['/budgets','Budgets'],['/review','Review Centre'],['/predictions','Expense Prediction'],['/digital-twin','Digital Twin & What-if']].map(([to,label])=><Link key={to} to={to} className="btn btn-outline-primary btn-sm">{label}</Link>)}</div>
+    <div className="row g-3">
+    <div className="col-12"><Panel title="Current month — recorded activity" link="/digital-twin">{render('twin',d=><><small>As of {d.as_of}</small><Metrics items={[["Net income",money(d.current_month.total_income)],["Net expense",money(d.current_month.total_expense)],["Net cash flow",money(d.current_month.net_cash_flow)],["Savings rate",percent(d.current_month.savings_rate)]]}/></>)}</Panel></div>
+    <div className="col-12"><Panel title="All recorded transactions" link="/transactions">{render('summary',d=><><Metrics items={[["Net income",money(d.total_income)],["Net expense",money(d.total_expense)],["Net cash flow",money(d.balance)],["Transactions",d.total_transactions]]}/><small className="text-muted">Cash flow is not a verified bank balance.</small></>)}</Panel></div>
+    <div className="col-12"><Panel title="Financial insights">{insights.length?<ul className="mb-0">{insights.map(i=><li key={i}>{i}</li>)}</ul>:<p className="mb-0">{complete?'No alerts detected by these checks.':'Waiting for insight data or some sources are unavailable.'}</p>}{!complete&&insights.length>0&&<small>Some insight sources are not yet available.</small>}</Panel></div>
+    <div className="col-lg-6"><Panel title="Budget alerts" link="/budgets">{render('budgets',d=><><p>{d.month} · {d.budgets.length} budgets · {d.alerts.length} alerts</p>{d.alerts.length?<Table headers={['Category','Used','Status']} rows={d.alerts.map(r=>[r.category,percent(r.used_percent),r.status.replaceAll('_',' ')])}/>:<p>{d.budgets.length?'No budget alerts.':'No budgets configured.'}</p>}</>)}</Panel></div>
+    <div className="col-lg-6"><Panel title="Categorization review" link="/review">{render('review',d=><><div className="fs-3 fw-bold">{d.needs_review.count}</div><p>Transactions requiring review · {d.total} total</p><p>{d.confirmed_by_user?.count ?? d.confirmed_by_user} user-confirmed</p><small>Review coverage is not model accuracy.</small></>)}</Panel></div>
+    <div className="col-lg-6"><Panel title="Next-month expense forecast" link="/predictions">{render('twin',d=>{const f=d.expense_forecast;return f.status==='ready'&&f.forecasts.length?<><p>{f.forecasts[0].month}</p><h3>{money(f.forecasts[0].predicted_net_expense)}</h3><small>Estimated net expense, not guaranteed.</small></>:<p>{f.reason||'Insufficient history for a forecast.'}</p>;})}</Panel></div>
+    <div className="col-lg-6"><Panel title="Digital Twin baseline" link="/digital-twin">{render('twin',d=><><p>{d.status==='ready'?'Estimated monthly baseline':'Incomplete baseline'}</p><Metrics items={[["Income",money(d.baseline.monthly_income)],["Expense",money(d.baseline.monthly_expense)],["Surplus",money(d.baseline.monthly_surplus)]]}/><Link to="/digital-twin" className="btn btn-sm btn-primary mt-3">Explore what-if scenarios</Link></>)}</Panel></div>
+    <div className="col-lg-7"><Panel title="Monthly net expenses" link="/analytics">{render('monthly',d=>d.length?<ResponsiveContainer width="100%" height={260}><BarChart data={d.slice(-12)}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="month"/><YAxis/><Tooltip formatter={money}/><Bar dataKey="expense" name="Net expense" fill="#087f83" radius={[5,5,0,0]}/></BarChart></ResponsiveContainer>:<p>No recorded monthly expenses.</p>)}</Panel></div>
+    <div className="col-lg-5"><Panel title="All-time expense categories" link="/analytics">{render('categories',d=><Table headers={['Category','Net expense']} rows={d.map(r=>[r.category,money(r.amount)])}/>)}</Panel></div>
+    <div className="col-lg-6"><Panel title="Recurring payment candidates" link="/analytics">{render('twin',d=><><small>Detected patterns, not confirmed obligations.</small><Table headers={['Merchant','Typical payment']} rows={d.behaviour.recurring_payment_candidates.map(r=>[r.merchant,money(r.typical_amount)])}/></>)}</Panel></div>
+    <div className="col-lg-6"><Panel title="Possible subscriptions" link="/analytics">{render('twin',d=><><small>Detected candidates, not confirmed subscriptions.</small><Table headers={['Merchant','Typical payment']} rows={d.behaviour.possible_subscriptions.map(r=>[r.merchant,money(r.typical_amount)])}/></>)}</Panel></div>
+    <div className="col-12"><Panel title="Recent transactions" link="/transactions">{render('recent',d=><Table headers={['Date','Description','Category','Type','Amount']} rows={d.map(r=>[r.date,r.description,r.category||'Uncategorized',r.transaction_type,money(r.amount)])}/>)}</Panel></div>
+    </div></MainLayout>;
 }
-
-export default Dashboard;

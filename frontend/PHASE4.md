@@ -1,0 +1,2 @@
+# Phase 4 — Smart transactions
+Automatic categorization on creation, optional notes, duplicate warning, partial edits, and save feedback. Edits explicitly disable propagation to similar rows; merchant memory may still update on category changes. Existing list limit remains unchanged. Phase 5 will add prediction previews and explanations. Tests: node --test tests/*.test.js (12 passed); build and live integration pending.

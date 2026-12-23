@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { loginUser } from "../services/authService";
-import { saveToken } from "../utils/auth";
+import { useAuth } from "../context/AuthContext";
+import { getApiError } from "../utils/apiError";
+
 
 import { FaWallet, FaUser, FaLock } from "react-icons/fa";
 import "../styles/login.css";
 
 function Login() {
     const navigate = useNavigate();
+    const { login } = useAuth();
 
-    const [username, setUsername] = useState("");
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
@@ -21,16 +23,14 @@ function Login() {
         setError("");
 
         try {
-            const response = await loginUser(username, password);
+            await login(email, password);
 
-            saveToken(response.access_token);
-
-            navigate("/dashboard");
+            navigate("/dashboard", { replace: true });
         } catch (err) {
-            console.error(err);
+            
 
             setError(
-                err.response?.data?.detail || "Invalid username or password"
+                getApiError(err, "Login failed")
             );
         }
 
@@ -106,12 +106,13 @@ function Login() {
     </p>
 
     <form onSubmit={handleSubmit}>
+    {error && <div role="alert" className="alert alert-danger">{error}</div>}
 
     <div className="mb-3">
 
     <label className="form-label">
 
-    Username
+    Email
 
     </label>
 
@@ -125,8 +126,10 @@ function Login() {
 
     <input
     className="form-control"
-    value={username}
-    onChange={(e)=>setUsername(e.target.value)}
+    type="email"
+    autoComplete="email"
+    value={email}
+    onChange={(e)=>setEmail(e.target.value)}
     required
     />
 
@@ -152,6 +155,7 @@ function Login() {
 
     <input
     type="password"
+    autoComplete="current-password"
     className="form-control"
     value={password}
     onChange={(e)=>setPassword(e.target.value)}
@@ -165,9 +169,10 @@ function Login() {
     <button
     className="btn btn-primary w-100 py-2"
     type="submit"
+    disabled={loading}
     >
 
-    Login
+    {loading ? "Signing in…" : "Login"}
 
     </button>
 

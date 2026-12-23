@@ -1,32 +1,9 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
-import { getCurrentUser } from "../services/authService";
-import { removeToken } from "../utils/auth";
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
 
-    const [user, setUser] = useState(null);
-
-    const navigate = useNavigate();
-
-    useEffect(() => {
-        loadUser();
-    }, []);
-
-    const loadUser = async () => {
-        try {
-            const data = await getCurrentUser();
-            setUser(data);
-        } catch (err) {
-            console.error(err);
-        }
-    };
-
-    const logout = () => {
-        removeToken();
-        navigate("/");
-    };
+    const { user, logout } = useAuth();
 
     return (
         <nav className="navbar navbar-light bg-white shadow-sm px-4">
